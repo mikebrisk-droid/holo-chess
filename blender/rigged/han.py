@@ -109,4 +109,4 @@ POSES = {
     "strike": pose({R: ((-0.05, -0.99, 0.06), (0.02, -0.999, 0.04)),
                     L: ((0.40, -0.25, -0.88), (0.25, -0.55, -0.80))}, (0.0, -1.0, 0.03)),      # levelled, firing
 }
-f.export(OUT, base=base, poses=POSES, preview=PREVIEW)
+f.export(OUT, base=base, poses=POSES, preview=PREVIEW, arms=BASE)

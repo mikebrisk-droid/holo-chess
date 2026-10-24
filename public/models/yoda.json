@@ -17,5 +17,10 @@
     1.0
   ],
   "triangles": 40000,
-  "face_z": 0.82
+  "face_z": 0.82,
+  "skeleton": 17,
+  "walk": {
+    "stride": 0.2101,
+    "frames": 24
+  }
 }

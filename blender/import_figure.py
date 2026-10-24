@@ -12,6 +12,8 @@ SOURCE may be .glb/.gltf/.fbx/.obj/.stl. The figure is:
   * centred on its feet and dropped onto z = 0, then scaled so the top is --height (default 1.0);
   * decimated to --budget triangles (UVs kept), textures downscaled to --tex px and embedded;
   * exported to public/models/<id>.glb with <id>.json metadata, plus previews in blender/previews/.
+A skinned source (a recipe's figure carrying its own skeleton, see rigged/skeleton.py) keeps its skeleton through all
+of that, and gets a walk cycle authored on it from its gait in blender/gaits.json (rigged/walk.py).
 --glow auto flags very bright, saturated texels (lightsaber blades, eyes) as emissive in the game shader.
 """
 import bpy, sys, os, json, math, argparse
@@ -59,6 +61,9 @@ else:
 meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 if not meshes:
     raise SystemExit("no meshes found in " + src)
+# a skeleton the meshes are skinned to rides along (its rest pose is the figure's pose)
+skinned = {m.object for o in meshes for m in o.modifiers if m.type == "ARMATURE" and m.object}
+arm = next(iter(skinned)) if len(skinned) == 1 else None
 # apply transforms (including parent empties / armature rest pose) and join
 bpy.context.view_layer.update()
 for o in bpy.context.scene.objects:
@@ -76,19 +81,34 @@ bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 if len(meshes) > 1:
     bpy.ops.object.join()
 ob = bpy.context.view_layer.objects.active
+if arm:
+    for o in bpy.context.scene.objects:
+        o.select_set(False)
+    arm.parent = None
+    arm.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.context.view_layer.objects.active = ob
 for o in list(bpy.context.scene.objects):
-    if o is not ob:
+    if o is not ob and o is not arm:
         bpy.data.objects.remove(o, do_unlink=True)
 me = ob.data
+
+
+def transform(M):
+    """Move the figure (and its skeleton) by M."""
+    me.transform(M, shape_keys=True)
+    if arm:
+        arm.data.transform(M)
 
 # orientation: OBJ/STL from some tools are Y-up and not converted
 if args.up == "y" or (args.up == "auto" and ext in (".obj", ".stl")):
     zs = [v.co.z for v in me.vertices]
     ys = [v.co.y for v in me.vertices]
     if (max(ys) - min(ys)) > 1.4 * (max(zs) - min(zs)):
-        me.transform(Matrix.Rotation(math.radians(90), 4, "X"), shape_keys=True)
+        transform(Matrix.Rotation(math.radians(90), 4, "X"))
 if args.yaw:
-    me.transform(Matrix.Rotation(math.radians(args.yaw), 4, "Z"), shape_keys=True)
+    transform(Matrix.Rotation(math.radians(args.yaw), 4, "Z"))
 
 # normalise: feet on the floor, centred on the feet, scaled to the target height
 co = [v.co.copy() for v in me.vertices]
@@ -99,8 +119,8 @@ feet = [c for c in co if c.z < zmin + H * 0.12] or co
 cx = (min(c.x for c in feet) + max(c.x for c in feet)) / 2
 cy = (min(c.y for c in feet) + max(c.y for c in feet)) / 2
 s = args.height / H
-me.transform(Matrix.Translation(Vector((-cx, -cy, -zmin))), shape_keys=True)
-me.transform(Matrix.Scale(s, 4), shape_keys=True)
+transform(Matrix.Translation(Vector((-cx, -cy, -zmin))))
+transform(Matrix.Scale(s, 4))
 me.update()
 
 # decimate (keeps UVs). Modifiers can't be applied with shape keys (action poses), so each key's offset
@@ -256,17 +276,37 @@ for mat in me.materials:
                 n.image.scale(max(1, int(n.image.size[0] * k)), max(1, int(n.image.size[1] * k)))
                 n.image.pack()
 
+# skinned: back onto its skeleton, and a walk cycle authored on it
+walk = None
+if arm:
+    ob.parent = arm
+    ob.modifiers.new("Armature", "ARMATURE").object = arm
+    sys.path.insert(0, os.path.join(HERE, "rigged"))
+    from walk import author_walk  # noqa: E402
+    gaits_path = os.path.join(HERE, "gaits.json")
+    gait = json.load(open(gaits_path)).get(args.id) if os.path.exists(gaits_path) else None
+    if gait:
+        names = [g.name for g in ob.vertex_groups]
+        weighted = {names[g.group] for v in me.vertices for g in v.groups if g.weight > 0.01}
+        walk = author_walk(arm, gait, height=max(v.co.z for v in me.vertices), weighted=weighted)
+
 os.makedirs(core.MODELS_DIR, exist_ok=True)
 out = os.path.join(core.MODELS_DIR, args.id + ".glb")
 for o in bpy.context.scene.objects:
     o.select_set(False)
 ob.select_set(True)
+if arm:
+    arm.select_set(True)
 bpy.context.view_layer.objects.active = ob
-bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=True,
+bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=not arm,
                           export_yup=True, export_normals=True, export_texcoords=True,
                           export_materials="EXPORT", export_image_format="AUTO",
                           export_vertex_color="ACTIVE", export_morph=True, export_morph_normal=True,
-                          export_animations=False, export_cameras=False, export_lights=False)
+                          export_skins=bool(arm), export_animations=bool(walk), export_animation_mode="ACTIONS",
+                          export_force_sampling=True, export_optimize_animation_size=False,
+                          export_cameras=False, export_lights=False)
+if arm:
+    arm.data.pose_position = "REST"   # previews show the figure's own pose
 xs = [v.co.x for v in me.vertices]
 ys = [v.co.y for v in me.vertices]
 zs = [v.co.z for v in me.vertices]
@@ -279,6 +319,10 @@ if args.face_z is not None:
     meta["face_z"] = args.face_z
 if me.shape_keys:
     meta["poses"] = [k.name for k in me.shape_keys.key_blocks[1:]]
+if arm:
+    meta["skeleton"] = len(arm.data.bones)
+if walk:
+    meta["walk"] = walk
 with open(os.path.join(core.MODELS_DIR, args.id + ".json"), "w") as fh:
     json.dump(meta, fh, indent=2)
 

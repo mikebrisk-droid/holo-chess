@@ -12,14 +12,19 @@
     -0.4284,
     -0.3006,
     0.0,
-    0.393,
+    0.3929,
     0.1282,
     1.0
   ],
-  "triangles": 44999,
+  "triangles": 45000,
   "poses": [
     "windup",
     "swing",
     "strike"
-  ]
+  ],
+  "skeleton": 288,
+  "walk": {
+    "stride": 0.289,
+    "frames": 24
+  }
 }

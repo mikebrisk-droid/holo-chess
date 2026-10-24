@@ -42,7 +42,8 @@ export class ModelLibrary {
     return pick ? pick.id : `__fallback_${pieceType}`;
   }
 
-  // Returns { parts: [{ geometry, glow }], meta }
+  // Returns { parts: [{ geometry, glow }], meta }, plus for a figure that carries its skeleton the glTF scene to clone
+  // per piece (its meshes in the same order as parts) and its animation clips by name
   async load(id) {
     if (this.cache.has(id)) return this.cache.get(id);
     const p = this._load(id);
@@ -57,15 +58,19 @@ export class ModelLibrary {
       const gltf = await this.loader.loadAsync(BASE + id + '.glb');
       const parts = [];
       gltf.scene.updateMatrixWorld(true);
+      let skinned = false;
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         const g = o.geometry.clone();
-        g.applyMatrix4(o.matrixWorld);
+        // a skinned mesh stays in its own space, bound to its skeleton
+        const mw = o.isSkinnedMesh ? new THREE.Matrix4() : o.matrixWorld;
+        if (o.isSkinnedMesh) skinned = true;
+        g.applyMatrix4(mw);
         // action-pose morph targets (relative offsets): carry them into world space and keep their names
         const morphPos = g.morphAttributes.position;
         if (morphPos) {
-          const lin = new THREE.Matrix3().setFromMatrix4(o.matrixWorld);
-          const rot = new THREE.Matrix3().getNormalMatrix(o.matrixWorld);
+          const lin = new THREE.Matrix3().setFromMatrix4(mw);
+          const rot = new THREE.Matrix3().getNormalMatrix(mw);
           rot.multiplyScalar(1 / Math.cbrt(Math.abs(rot.determinant()) || 1));
           morphPos.forEach((a) => a.applyMatrix3(lin));
           (g.morphAttributes.normal || []).forEach((a) => a.applyMatrix3(rot));
@@ -80,7 +85,8 @@ export class ModelLibrary {
         const map = mats.find((m) => m.map)?.map || null;
         parts.push({ geometry: g, glow, map, hasColor: !!g.attributes.color, autoGlow: !!meta?.auto_glow, name: mats[0]?.name || '' });
       });
-      return { parts, meta };
+      if (!skinned) return { parts, meta };
+      return { parts, meta, scene: gltf.scene, clips: Object.fromEntries(gltf.animations.map((a) => [a.name, a])) };
     } catch (e) {
       console.warn('model load failed', id, e);
       return fallbackPiece(meta?.piece || 'p');

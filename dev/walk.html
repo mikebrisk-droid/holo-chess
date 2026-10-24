@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Walk viewer</title>
+<style>body{margin:0;background:#0a0e13;color:#cfe;font:14px system-ui}canvas{display:block;width:100vw;height:100vh}#l{position:fixed;left:12px;top:10px}</style></head>
+<body><div id="l"></div><script type="module">
+// Dev-only: /dev/walk.html?ids=atst,r2d2,trooper&team=b&style=holo&moves=walk&paused  — lines figures up on the files of a
+// board and walks them up and down it in their gaits (moves=leap: knight jumps; moves=turn: sideways steps, so they
+// turn). window.dev.pause() / dev.step(seconds) freeze and advance time for close looks.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { ModelLibrary } from '/src/scene/library.js';
+import { holoGlobals } from '/src/scene/hologram.js';
+import { PieceSet } from '/src/scene/pieces.js';
+import { Effects } from '/src/scene/effects.js';
+import { tweens } from '/src/scene/tween.js';
+import { audio } from '/src/audio.js';
+import { FILES } from '/src/scene/board.js';
+const q = new URLSearchParams(location.search);
+const ids = (q.get('ids') || 'atst,r2d2,trooper,c3po,jarjar,vader,grogu,b2').split(',').slice(0, 8);
+const color = q.get('team') === 'w' ? 'w' : 'b';
+const moves = q.get('moves') || 'walk';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(devicePixelRatio); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping;
+r.shadowMap.enabled = true;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.4;
+const c = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 80); c.position.set(9, 4.5, 4);
+const ctl = new OrbitControls(c, r.domElement); ctl.target.set(0, 0.5, 1); ctl.update();
+const key = new THREE.DirectionalLight('#fff2e0', 1.6); key.position.set(4, 8, 5); key.castShadow = true;
+key.shadow.camera.left = key.shadow.camera.bottom = -6; key.shadow.camera.right = key.shadow.camera.top = 6;
+s.add(key, new THREE.HemisphereLight('#cfe6ff', '#202428', 0.5));
+const grid = new THREE.GridHelper(8, 8, '#2a6a8a', '#1a3a4a'); s.add(grid);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.35 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const lib = new ModelLibrary(); await lib.init();
+const effects = new Effects(s);
+const pieces = new PieceSet(s, lib, effects);
+pieces.style = q.get('style') || 'holo';
+pieces.sfx = (name, ...args) => audio[name]?.(...args);
+addEventListener('pointerdown', () => audio.unlock?.(), { once: true });
+pieces.modelIdFor = (_type, _color, file) => ids[file] || ids[0];
+const views = [];
+for (let f = 0; f < ids.length; f++) {
+  // knights always leap, so they stand in as bishops to show their walk
+  const piece = lib.meta(ids[f])?.piece || 'r';
+  const type = moves === 'leap' ? 'n' : piece === 'n' ? 'b' : piece;
+  const sq = FILES[f] + '1';
+  const v = await pieces.createView(type, color, sq, f);
+  pieces.views.set(sq, v);
+  views.push(v);
+}
+document.getElementById('l').textContent = ids.join(' · ') + ` — ${moves}`;
+// each figure walks its own file: up four squares and back (or leaps, or steps sideways so it has to turn)
+const route = (f, i) => {
+  const file = FILES[f];
+  if (moves === 'leap') return [[file + '1', FILES[f] + '3'], [file + '3', file + '1']][i % 2];
+  if (moves === 'turn') return [[file + '1', file + '5'], [file + '5', file + '5'], [file + '5', file + '1']][i % 3];
+  return [[file + '1', file + '5'], [file + '5', file + '1']][i % 2];
+};
+views.forEach(async (v, f) => {
+  for (let i = 0; ; i++) {
+    const [from, to] = route(f, i);
+    await tweens.wait(0.6);
+    if (from !== to) await pieces.animateMove({ from, to });
+    else await pieces._turn(v, v.group.rotation.y + Math.PI / 2, 0.3).then(() => tweens.wait(0.4)).then(() => pieces._turn(v, Math.PI * (color === 'w' ? 1 : 0), 0.3));
+  }
+});
+let paused = q.has('paused'), t = 0, last = performance.now();
+const frame = (dt) => { t += dt; tweens.update(dt); pieces.update(dt, t); effects.update(dt); holoGlobals.uTime.value = t; };
+r.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) frame(dt);
+  r.render(s, c);
+});
+window.dev = { pieces, views, camera: c, controls: ctl, pause: () => { paused = true; }, play: () => { paused = false; }, render: () => r.render(s, c),
+  // frame figure i alone from the side: distance, look height, angle round from +X
+  look: (i = 0, d = 2.4, y = 0.5, ang = 0.4) => {
+    views.forEach((v, j) => { v.group.visible = j === i; });
+    const p = views[i].group.position;
+    ctl.enabled = false;
+    c.position.set(p.x + d * Math.cos(ang), y + 0.1, p.z + d * Math.sin(ang)); c.lookAt(p.x, y, p.z);
+    r.render(s, c);
+    return JSON.stringify({ id: views[i].modelId, z: p.z, ...views[i].gaitPose }, (k, x) => (typeof x === 'number' ? +x.toFixed(3) : x));
+  },
+  // (a macrotask between frames, so the next move in a chain starts as it would live)
+  step: async (sec) => { for (let k = 0; k < Math.round(sec * 60); k++) { frame(1 / 60); await new Promise((res) => setTimeout(res)); } } };
+window.__ready = true;
+</script></body></html>

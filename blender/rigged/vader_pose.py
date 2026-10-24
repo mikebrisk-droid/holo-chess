@@ -73,7 +73,7 @@ def scale(name, s):
     upd()
 
 
-# figure faces -Y, its LEFT is +X.  Reference: left arm raised reaching forward with a big claw hand,
+# figure faces -Y, its LEFT is +X.  Reference: left arm hanging at his side, the hand loosely closed,
 # right hand low holding the saber pointing down/forward, right foot forward.
 # vinyl-figure proportions first (bone scales propagate to children): heavy upper body, big
 # helmet and hands, slightly shorter legs
@@ -86,10 +86,10 @@ scale("c_leg_fk.r", (1.05, 0.95, 1.05))
 aim("c_spine_01.x", (0.03, -0.10, 1.0))
 aim("c_neck.x", (0.05, -0.14, 1.0))
 aim("c_head.x", (0.14, -0.30, 1.0))
-# left arm reaches forward/up toward the viewer, wrist cocked back, fingers spread in a claw
-aim("c_arm_fk.l", (0.40, -0.80, 0.45))
-aim("c_forearm_fk.l", (0.22, -0.88, 0.42))
-aim("c_hand_fk.l", (0.10, -0.35, 0.93), roll=-15)
+# left arm hangs at his side, the elbow a little bent
+aim("c_arm_fk.l", (0.22, 0.03, -0.97))
+aim("c_forearm_fk.l", (0.10, -0.16, -0.98))
+aim("c_hand_fk.l", (0.04, -0.10, -0.99))
 # right arm low, saber hand in front of the right thigh
 aim("c_arm_fk.r", (-0.30, -0.12, -0.95))
 aim("c_forearm_fk.r", (-0.12, -0.55, -0.83))
@@ -101,7 +101,7 @@ aim("c_foot_fk.r", (-0.18, -1.0, -0.10))
 aim("c_thigh_fk.l", (0.27, 0.20, -0.94))
 aim("c_leg_fk.l", (0.18, 0.12, -0.98))
 aim("c_foot_fk.l", (0.32, -1.0, -0.10))
-scale("c_hand_fk.l", 1.6)
+scale("c_hand_fk.l", 1.35)
 scale("c_hand_fk.r", 1.35)
 
 
@@ -116,21 +116,33 @@ def curl(side, finger, angles, spread=0.0):
     upd()
 
 
-CURL_SIGN = float(os.environ.get("CURL_SIGN", "1"))
-CLAW = [float(x) for x in os.environ.get("CLAW", "30,40,30").split(",")]
+CURL_SIGN = float(os.environ.get("CURL_SIGN", "-1"))   # this rig bends its fingers toward the palm about -X
 THUMB = [float(x) for x in os.environ.get("THUMB", "25,22,18").split(",")]
 THUMB_AXIS = os.environ.get("THUMB_AXIS", "Z")
-SPREAD = float(os.environ.get("SPREAD", "0.6"))
-for f, sp in (("index", -10), ("middle", 0), ("ring", 8), ("pinky", 16)):
-    curl("l", f, CLAW, spread=sp * SPREAD)           # Force grip: open, gently curled like holding a ball
+FIST_THUMB = [float(x) for x in os.environ.get("FIST_THUMB", "-30,-30,-20").split(",")]
+
+
+def claw_left(angles, spread):
+    """The Force grip: fingers spread and curled as if round a ball, thumb opposed."""
+    for f, sp in (("index", -10), ("middle", 0), ("ring", 8), ("pinky", 16)):
+        curl("l", f, angles, spread=sp * spread)
+    for i, a in enumerate(THUMB, start=1):
+        pb = rig.pose.bones.get(f"c_thumb{i}.l")
+        if pb:
+            pb.rotation_mode = "XYZ"
+            r_ = math.radians(a)
+            pb.rotation_euler = (r_, 0, 0) if THUMB_AXIS == "X" else ((0, 0, r_) if THUMB_AXIS == "Z" else (0, r_, 0))
+    upd()
+
+
+for f in ("index", "middle", "ring", "pinky"):
+    curl("l", f, (55, 65, 45))                     # relaxed, loosely closed
     curl("r", f, (80, 90, 70))                     # fist around the hilt
-for i, a in enumerate(THUMB, start=1):
+for i, a in enumerate(FIST_THUMB, start=1):
     pb = rig.pose.bones.get(f"c_thumb{i}.l")
     if pb:
         pb.rotation_mode = "XYZ"
-        r_ = math.radians(a)
-        pb.rotation_euler = (r_, 0, 0) if THUMB_AXIS == "X" else ((0, 0, r_) if THUMB_AXIS == "Z" else (0, r_, 0))
-FIST_THUMB = [float(x) for x in os.environ.get("FIST_THUMB", "-30,-30,-20").split(",")]
+        pb.rotation_euler = (0, 0, math.radians(-a * 0.5))
 for i, a in enumerate(FIST_THUMB, start=1):
     pb = rig.pose.bones.get(f"c_thumb{i}.r")
     if pb:
@@ -168,19 +180,48 @@ def saber_axis():
     return hc, (sum(bp, V()) / len(bp) - hc).normalized(), hp
 
 
-def seat_saber(direction):
-    """Hilt centre into the right fist, blade pointing along `direction`."""
+def channel(side):
+    """The way through a fist, pinky knuckle to index knuckle: a hilt held in it points its blade this way."""
+    pb = rig.pose.bones
+    return (pb[f"c_index1.{side}"].head - pb[f"c_pinky1.{side}"].head).normalized()
+
+
+def grip_along(side, d):
+    """Turn a hand about the wrist so its fist's channel runs along d, keeping the hand pointing as near as it can to
+    where it pointed (so the hilt lies across the palm, not through the knuckles)."""
+    pb = rig.pose.bones
+    hb = pb[f"c_hand_fk.{side}"]
+    a0 = (pb[f"c_middle1.{side}"].head - hb.head).normalized()
+    k0 = channel(side)
+    k0 = (k0 - a0 * k0.dot(a0)).normalized()
+    d = V(d).normalized()
+    a1 = (a0 - d * a0.dot(d)).normalized()
+    F0 = Matrix((a0, k0, a0.cross(k0))).transposed()
+    F1 = Matrix((a1, d, a1.cross(d))).transposed()
+    head = hb.head.copy()
+    hb.matrix = Matrix.Translation(head) @ (F1 @ F0.transposed()).to_4x4() @ Matrix.Translation(-head) @ hb.matrix
+    upd()
+
+
+def seat_saber(direction, back=0.0):
+    """Hilt into the right fist, blade pointing along `direction`; back: how far behind the fist (toward the pommel)
+    the hilt's centre sits."""
     hc, axis, _ = saber_axis()
-    q = axis.rotation_difference(V(direction).normalized())
-    T = Matrix.Translation(fist_grip("r")) @ q.to_matrix().to_4x4() @ Matrix.Translation(-hc)
+    d = V(direction).normalized()
+    q = axis.rotation_difference(d)
+    T = Matrix.Translation(fist_grip("r") - d * back) @ q.to_matrix().to_4x4() @ Matrix.Translation(-hc)
     for o in (hilt, blade):
         W = T @ o.matrix_world
         o.parent = None
         o.matrix_world = W
+        o["held_at"] = tuple(fist_grip("r"))   # bound to the hand holding it (skeleton.py)
     upd()
 
 
-seat_saber((0.04, -0.70, -0.71))
+# at rest the blade is held up and forward, a little out from his side, lying along the fist
+REST_BLADE = V((-0.30, -0.62, 0.72)).normalized()   # clear of the piece in front and below the helmet
+grip_along("r", REST_BLADE)
+seat_saber(REST_BLADE)
 _, AXIS0, HP0 = saber_axis()
 HILT_LEN = max((p - sum(HP0, V()) / len(HP0)).dot(AXIS0) for p in HP0) - min((p - sum(HP0, V()) / len(HP0)).dot(AXIS0) for p in HP0)
 # keep the blade tip above the soles: shorten the blade if needed
@@ -190,7 +231,7 @@ tip = min(bp2, key=lambda p: p.z)
 if tip.z < feet_z + 0.4:
     base = max(bp2, key=lambda p: p.z)
     k = max(0.3, (base.z - (feet_z + 0.4)) / max(1e-3, base.z - tip.z))
-    S = Matrix.Translation(base) @ Matrix.Scale(k, 4, V((0.04, -0.70, -0.71)).normalized()) @ Matrix.Translation(-base)
+    S = Matrix.Translation(base) @ Matrix.Scale(k, 4, REST_BLADE) @ Matrix.Translation(-base)
     blade.matrix_world = S @ blade.matrix_world
     upd()
 
@@ -214,14 +255,18 @@ def fist_left():
 
 
 def two_hands(grip, blade_dir, pole_r=(-1, 0.3, 0), pole_l=(1, 0.2, -0.2)):
-    """Both fists on the hilt (left below the right, toward the pommel), blade along blade_dir."""
+    """Both fists on the hilt (right toward the emitter, left behind it toward the pommel), blade along blade_dir."""
     d = V(blade_dir).normalized()
     R.ik("c_arm_fk.r", "c_forearm_fk.r", "c_hand_fk.r", V(grip), pole=pole_r)
-    aim("c_hand_fk.r", d)
-    R.ik("c_arm_fk.l", "c_forearm_fk.l", "c_hand_fk.l", V(grip) - d * HILT_LEN * 0.45, pole=pole_l)
-    aim("c_hand_fk.l", d)
-    fist_left()
-    seat_saber(d)
+    grip_along("r", d)
+    seat_saber(d, back=HILT_LEN * 0.22)
+    want = fist_grip("r") - d * HILT_LEN * 0.44
+    target = want.copy()
+    for _ in range(3):   # the wrist sits behind the fist: correct the reach until the left fist is on the hilt
+        R.ik("c_arm_fk.l", "c_forearm_fk.l", "c_hand_fk.l", target, pole=pole_l)
+        grip_along("l", d)
+        fist_left()
+        target += want - fist_grip("l")
 
 
 # Djem So: upright, both hands on the hilt, heavy blows that break the guard. Units: ~30 tall, shoulders z 24.4.
@@ -243,12 +288,12 @@ def strike(r):
 
 
 def choke(r):
-    """Force choke: left arm thrust out and up, claw raised and tightening."""
+    """Force choke: left arm thrust out and up, the big claw raised and tightening."""
     aim("c_arm_fk.l", (0.22, -0.82, 0.53))
     aim("c_forearm_fk.l", (0.08, -0.72, 0.69))
     aim("c_hand_fk.l", (0.0, -0.25, 0.97), roll=-15)
-    for f, sp in (("index", -10), ("middle", 0), ("ring", 8), ("pinky", 16)):
-        curl("l", f, (45, 60, 45), spread=sp * 0.4)
+    scale("c_hand_fk.l", 1.6)
+    claw_left((45, 60, 45), 0.4)
 
 
 POSES = {"windup": windup, "swing": swing, "strike": strike, "choke": choke}

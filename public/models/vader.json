@@ -4,24 +4,29 @@
   "side": "dark",
   "kind": "character",
   "piece": "k",
-  "height": 1.0002,
-  "scale_bias": 1.0,
+  "height": 1.0001,
+  "scale_bias": 0.94,
   "source": "imported",
   "auto_glow": true,
   "bounds": [
-    -0.2334,
-    -0.3424,
+    -0.4166,
+    -0.5446,
     0.0,
-    0.3911,
-    0.4511,
-    1.0002
+    0.3989,
+    0.2644,
+    1.0001
   ],
-  "triangles": 39999,
-  "face_z": 0.86,
+  "triangles": 40000,
+  "face_z": 0.92,
   "poses": [
     "windup",
     "swing",
     "strike",
     "choke"
-  ]
+  ],
+  "skeleton": 66,
+  "walk": {
+    "stride": 0.2631,
+    "frames": 24
+  }
 }

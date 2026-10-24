@@ -22,5 +22,10 @@
     "windup",
     "swing",
     "strike"
-  ]
+  ],
+  "skeleton": 91,
+  "walk": {
+    "stride": 0.3072,
+    "frames": 24
+  }
 }

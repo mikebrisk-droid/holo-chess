@@ -35,4 +35,7 @@ POSES = {
     "windup": aim((0.02, -0.80, -0.60), (0.04, -0.55, 0.83)),   # left arm swinging up, right cocked high
     "strike": aim((0.03, -0.97, 0.22), (-0.03, -0.97, 0.22)),   # both wrist blasters levelled at the target
 }
-f.export(OUT, poses=POSES, preview=PREVIEW)
+# the skeleton's arms for walking: shoulders inside the shell, each forearm from its elbow along its rest direction
+ARMS = {"shoulder.L": (0.45, 0.0, 0.55), "elbow.L": L_ELBOW, "wrist.L": L_ELBOW + L_DIR * 0.45,
+        "shoulder.R": (-0.45, -0.05, 0.55), "elbow.R": R_ELBOW, "wrist.R": R_ELBOW + R_DIR * 0.45}
+f.export(OUT, poses=POSES, preview=PREVIEW, joints=ARMS)

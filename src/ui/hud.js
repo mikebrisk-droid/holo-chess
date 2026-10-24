@@ -4,6 +4,7 @@ import { BOARD_THEMES } from '../scene/board.js';
 import { PRESETS, PIECE_NAMES, PIECE_ORDER, GLYPHS } from '../game/roster.js';
 import { audio, MUSIC_TRACKS } from '../audio.js';
 import { Gallery } from './gallery.js';
+import { portrait } from './portrait.js';
 
 const ICON = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
@@ -58,10 +59,16 @@ export class Hud {
 
     this.side = h(`
       <div class="side">
-        <div class="panel card" id="opp-card">
-          <h3 id="opp-title">Opponent</h3>
-          <div class="opponent"><div class="avatar" id="opp-av">R2</div><div><div class="opp-name" id="opp-name"></div><div class="opp-blurb" id="opp-blurb"></div></div></div>
-          <div class="thinking" id="thinking"><i></i><i></i><i></i><span>Calculating</span></div>
+        <div class="panel card commander" id="opp-card">
+          <div class="cmd">
+            <div class="cmd-portrait" id="opp-portrait"><div class="avatar" id="opp-av">R2</div></div>
+            <div class="cmd-body">
+              <h3 id="opp-title">Dark commander</h3>
+              <div class="opp-name" id="opp-name"></div>
+              <div class="opp-blurb" id="opp-blurb"></div>
+              <div class="thinking" id="thinking"><i></i><i></i><i></i><span>Standing by</span></div>
+            </div>
+          </div>
           <div class="quip" id="quip"></div>
           <div class="evalbar" id="evalbar"><div></div></div>
         </div>
@@ -134,7 +141,7 @@ export class Hud {
     g.addEventListener('update', () => this.refresh());
     g.addEventListener('thinking', (e) => {
       document.getElementById('thinking').classList.toggle('on', e.detail.on);
-      document.querySelector('#thinking span').textContent = e.detail.hint ? 'Consulting the Force' : 'Calculating';
+      document.querySelector('#thinking span').textContent = e.detail.on ? (e.detail.hint ? 'Consulting the Force' : 'Calculating') : 'Standing by';
     });
     g.addEventListener('quip', (e) => this.showQuip(e.detail));
     g.addEventListener('selected', (e) => this.showPieceCard(e.detail));
@@ -207,6 +214,22 @@ export class Hud {
     c.classList.add('on');
   }
 
+  // the commander's portrait (rendered from its figure); the initials avatar stands in until it's ready or if it fails
+  async _showPortrait(figure) {
+    const box = document.getElementById('opp-portrait');
+    if (box.dataset.figure === figure) return;
+    box.dataset.figure = figure || '';
+    box.querySelector('img')?.remove();
+    box.classList.remove('ready');
+    const url = figure ? await portrait(this.library, figure) : null;
+    if (!url || box.dataset.figure !== figure) return;
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    box.appendChild(img);
+    box.classList.add('ready');
+  }
+
   showQuip({ color, text }) {
     const q = document.getElementById('quip');
     q.textContent = `“${text}”`;
@@ -237,12 +260,13 @@ export class Hud {
     if (aiCols.length) {
       const col = aiCols.length === 2 ? turn : aiCols[0];
       const p = g.persona(col);
-      document.getElementById('opp-title').textContent = aiCols.length === 2 ? `${col === 'w' ? 'Light' : 'Dark'} commander` : 'Opponent';
+      document.getElementById('opp-title').textContent = `${col === 'w' ? 'Light' : 'Dark'} commander`;
       const av = document.getElementById('opp-av');
       av.textContent = p.avatar || 'AI';
       av.classList.toggle('dark', col === 'b');
       document.getElementById('opp-name').textContent = p.name;
       document.getElementById('opp-blurb').textContent = p.blurb;
+      this._showPortrait(p.figure);
     }
 
     // move list

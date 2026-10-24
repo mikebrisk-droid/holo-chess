@@ -471,6 +471,26 @@ class HoloAudio {
     this._tone('sawtooth', 160, 70, 0.2, 0.08);
   }
 
+  // a footfall (kind from the walker's gait; w: how hard, 0..1)
+  step(kind, w = 1) {
+    const r = 0.92 + Math.random() * 0.16;
+    if (kind === 'walker') {
+      // the AT-ST: a deep thud, a clank of the foot pad, then the hiss of the leg's hydraulics
+      this._tone('sine', 90 * r, 38, 0.32, 0.22 * w);
+      this._noise(0.12, { freq: 1300 * r, q: 4, peak: 0.07 * w, delay: 0.01 });
+      this._tone('square', 210 * r, 160, 0.07, 0.025 * w, 0.02);
+      this._noise(0.22, { freq: 5200, q: 0.8, peak: 0.035 * w, type: 'highpass', sweep: 3000, delay: 0.09 });
+    } else if (kind === 'stomp') {
+      this._tone('sine', 120 * r, 50, 0.22, 0.14 * w);
+      this._noise(0.08, { freq: 1800 * r, q: 5, peak: 0.05 * w });
+    } else if (kind === 'thud') {
+      this._tone('sine', 110 * r, 55, 0.16, 0.07 * w);
+      this._noise(0.08, { freq: 400 * r, q: 1, peak: 0.04 * w, type: 'lowpass' });
+    } else if (kind === 'clank') {
+      this._noise(0.05, { freq: 2600 * r, q: 6, peak: 0.025 * w });
+    }
+  }
+
   _startAmbient() {
     const ctx = this._ensure(); if (!ctx || this.ambient || !this.enabled) return;
     const g = ctx.createGain(); g.gain.value = 0.0001;

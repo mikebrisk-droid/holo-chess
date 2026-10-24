@@ -10,12 +10,17 @@
   "auto_glow": false,
   "bounds": [
     -0.1705,
-    -0.2687,
+    -0.2689,
     0.0,
     0.1508,
     0.1683,
     1.0
   ],
   "triangles": 24000,
-  "face_z": 0.9
+  "face_z": 0.9,
+  "skeleton": 390,
+  "walk": {
+    "stride": 0.2975,
+    "frames": 24
+  }
 }

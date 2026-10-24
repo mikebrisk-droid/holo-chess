@@ -37,6 +37,7 @@ Of the SciFi3D pack only the environments the game uses are kept. When the downl
   - **Two players**: on one screen; the camera flips each turn.
   - **Spectate**: AI vs AI.
 - **Undo** (`U` / `Ctrl+Z`), **Hint** (`H`), **Holo-Archive** figure viewer (`A`), **Settings** (`S`), **mute** (`M`), **fullscreen** (`F`), **chess symbols** over pieces (`G`).
+- The Holo-Archive shows each figure on a turntable. **Walk** has it walk on the spot in its own gait, and **Fight** has it capture a battle droid.
 
 ### Camera
 
@@ -162,6 +163,34 @@ The AT-ST was a plain OBJ and went straight through `import_figure.py`. For unte
 **Battle poses.** A recipe can bake extra action poses (`windup`, `swing`, `strike`) as shape keys. `arp.py`'s `export(..., poses={name: fn})` does this for rigs, and `softpose.py`'s `export(base=..., poses=...)` for sculpts. They reach the game as glTF morph targets, and `import_figure.py` keeps them through decimation. When a figure captures, `src/scene/pieces.js` blends through them so the arms swing, aim or cast. Keep each blade's turn between consecutive poses under about 90° so the linear morph blend doesn't shrink it.
 
 To check one figure in hologram and painted styles without starting a game, run `npm run dev` and open `http://localhost:5173/dev/figure.html?id=maul&team=b`.
+
+**Gaits.** Each figure walks in its own way, set in `src/game/gaits.js`:
+
+- The AT-ST takes slow high steps. It stops dead at each stomp, which raises dust and shakes nearby pieces. Its head rocks with every step and swings round before the legs turn.
+- R2-D2 rolls with a waddle and turns his dome first.
+- Troopers march, C-3PO shuffles, Jar Jar flops along, Vader strides slowly, and the Death Star floats and spins.
+- Knights leap in character: Jar Jar twirls, Grievous pounces.
+
+**Walking skeletons.** The humanoids walk on real skeletons, with a walk cycle baked in Blender:
+
+- A rigged figure keeps its own rig's deform bones (`blender/rigged/skeleton.py`). They're rested in the recipe's pose, so the baked mesh is the bind shape, and the rig's own skin weights come with them, so capes, robes and skirts move with the legs. Props carried on a bone, such as hilts and blades, weigh fully on it. When a rig leaves its deform bones loose (Auto-Rig Pro and Rigify drive theirs from controls), they're joined into one tree.
+- A sculpt with no rig (Han, C-3PO, the B2, Sidious, Yoda) gets a plain biped skeleton fitted from its own joints. Its arms come from the recipe's arm pose, and its legs and spine are measured from the mesh. Blender's automatic weights are solved on a voxel-remeshed copy and copied back onto the figure.
+- `blender/import_figure.py` keeps the skeleton through decimation and scaling. It then authors a two-step walk cycle on it (`blender/rigged/walk.py`) from the figure's gait in `blender/gaits.json`. The walk author finds the feet, legs, hips, spine, arms and head in any rig. It solves the legs with IK onto planted feet, with toe-off and heel strike, and drops and turns the hips with the swinging leg. The torso counter-turns, the free arms swing (`swing` in the gait; a weapon hand stays steady), and cape and skirt chains follow their thighs.
+- The game plays the cycle by the distance walked, not by time, so the feet don't slide whatever the pace. It's also used for stepping round in turns and for a knight's stride mid-leap.
+
+After changing a skeleton figure's gait, export the gaits and rebuild the figure:
+
+```bash
+node tools/export-gaits.mjs
+```
+
+```bash
+bash blender/rigged/rebuild.sh vader
+```
+
+Figures without a skeleton (the AT-ST, R2-D2, Grogu, the Death Star and the dejarik creatures) use a vertex-shader rig in `src/scene/hologram.js` instead. It splits each mesh at the heights its gait gives (`hip`, `knee`, `ankle`, `neck`), measured per figure. Legs marked `knees: true` bend at hip, knee and ankle, solved each frame in `pieces.js`; stiff legs (the AT-ST's, a robe's hem) swish instead. The upper body sways about the hip and the head turns about the neck. Glowing parts (lightsaber blades) move rigidly with the body.
+
+To watch the gaits side by side, open `http://localhost:5173/dev/walk.html?ids=atst,r2d2,trooper&team=b`. `moves=leap` shows knight jumps and `moves=turn` shows turning. Add `paused` and drive it from the console with `dev.step(seconds)` and `dev.look(i)`.
 
 ### Background sets from downloaded scenes
 

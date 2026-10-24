@@ -161,7 +161,11 @@ class Figure:
         self.ob.data.vertices.foreach_set("co", [x for c in cos for x in c])
         self.ob.data.update()
 
-    def export(self, out, base=None, poses=None, preview=None):
+    def export(self, out, base=None, poses=None, preview=None, skeleton=True, arms=None, joints=None):
+        """skeleton: fit a skeleton to the posed figure and skin it (see skeleton.auto_rig), so the game can animate it.
+        Its legs are placed by the figure's gait in blender/gaits.json (named by OUT, e.g. han_posed.glb -> han), its
+        arms by the base pose's Arm aims (or `arms`, the same {Arm: aims}, when base is a function); joints: any joint
+        positions to use as given (see skeleton.measure_joints)."""
         ob, me = self.ob, self.ob.data
         rest = self.coords()
         base = base or {}
@@ -169,6 +173,8 @@ class Figure:
         def solve(arms):   # a pose is an {Arm: aims} dict, or a function rest_coords -> coords (rigid parts)
             return arms(rest) if callable(arms) else bend(rest, {**base, **arms})
         self.set_coords(solve(base) if base else rest)
+        if skeleton:
+            self._auto_rig(out, arms or (base if isinstance(base, dict) else {}), joints or {})
         if poses:
             ob.shape_key_add(name="Basis", from_mix=False)
             for name, arms in poses.items():
@@ -176,13 +182,14 @@ class Figure:
                 k.data.foreach_set("co", [x for c in solve(arms) for x in c])
                 k.value = 0.0
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        sk = getattr(self, "skeleton", None)
         for o in bpy.context.scene.objects:
-            o.select_set(o is ob)
+            o.select_set(o is ob or (sk is not None and o is sk.arm))
         bpy.context.view_layer.objects.active = ob
         bpy.ops.export_scene.gltf(filepath=os.path.abspath(out), export_format="GLB", use_selection=True,
-                                  export_apply=True, export_yup=True, export_normals=True, export_texcoords=True,
+                                  export_apply=sk is None, export_yup=True, export_normals=True, export_texcoords=True,
                                   export_materials="EXPORT", export_morph=True, export_morph_normal=True,
-                                  export_animations=False, export_skins=False, export_cameras=False, export_lights=False)
+                                  export_animations=False, export_skins=sk is not None, export_cameras=False, export_lights=False)
         print(f"[softpose] exported {out}: {len(me.polygons)} faces, poses {list(poses or {})}")
         if preview:
             self._preview(preview, None)
@@ -192,6 +199,35 @@ class Figure:
                 self._preview(f"{preview}_{name}", name)
             for k in (me.shape_keys.key_blocks[1:] if me.shape_keys else []):
                 k.value = 0.0
+
+    def _auto_rig(self, out, base, given):
+        import json
+        from skeleton import measure_joints, auto_rig
+        gid = os.path.basename(out).split("_posed")[0]
+        gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gaits.json")
+        rig = (json.load(open(gp)).get(gid) or {}).get("rig") if os.path.exists(gp) else None
+        rig = {"hip": 0.45, "foot": 0.05, "legX": 0.14, **(rig or {})}
+        if rig.get("legX", 9) > 1:
+            rig["legX"] = 0.14
+        arms = {}
+        for arm in base:
+            spec = base.get(arm)
+            S, E, Hd = arm.S, arm.E, arm.H
+            if spec:
+                up, fore = V(spec[0]).normalized(), V(spec[1]).normalized()
+                qs = (E - S).normalized().rotation_difference(up)
+                if len(spec) > 2 and spec[2]:
+                    qs = Quaternion(up, math.radians(spec[2])) @ qs
+                E1 = S + qs @ (E - S)
+                qf = (qs @ (Hd - E)).normalized().rotation_difference(fore)
+                E, Hd = E1, E1 + qf @ (qs @ (Hd - arm.E))
+            arms["L" if arm.side > 0 else "R"] = (S, E, Hd)
+        joints = measure_joints(self.ob, rig["hip"], rig["foot"], rig["legX"], arms)
+        joints.update({k: V(p) for k, p in given.items()})
+        for s in ("L", "R"):   # fingertips past a wrist that was given
+            w, e = joints["wrist." + s], joints["elbow." + s]
+            joints["fingers." + s] = w + (w - e).normalized() * 0.06 * (joints["top"].z - min(j.z for j in joints.values()))
+        self.skeleton = auto_rig(self.ob, joints)
 
     def _preview(self, prefix, _name):
         sc = bpy.context.scene

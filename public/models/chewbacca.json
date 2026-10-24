@@ -20,5 +20,10 @@
   "poses": [
     "windup",
     "strike"
-  ]
+  ],
+  "skeleton": 85,
+  "walk": {
+    "stride": 0.2635,
+    "frames": 24
+  }
 }

@@ -14,7 +14,7 @@ run() { [[ -z "$only" || "$only" == "$1" ]]; }
 
 if run vader; then
   $B -Y assets/vendor/vader-src/VADER/VADER.blend -P blender/rigged/vader_pose.py -- assets/vendor/vader/vader_posed.glb
-  $IMPORT assets/vendor/vader/vader_posed.glb --id vader --name "Darth Vader" --side dark --piece k --scale-bias 1.0 --budget 40000 --face-z 0.86
+  $IMPORT assets/vendor/vader/vader_posed.glb --id vader --name "Darth Vader" --side dark --piece k --scale-bias 0.94 --budget 40000 --face-z 0.92
 fi
 if run maul; then
   $B -Y "assets/vendor/maul-src/DARTH MAUL/FIGHTER.blend" -P blender/rigged/maul.py -- assets/vendor/maul/maul_posed.glb

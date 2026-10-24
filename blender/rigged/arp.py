@@ -255,6 +255,7 @@ class Rig:
             W = T @ o.matrix_world
             o.parent = None
             o.matrix_world = W
+            o["held_at"] = tuple(grip)   # so a skeleton binds every piece to the hand holding it (skeleton.py)
         self.upd()
         if floor_obj:
             feet_z = min(p.z for p in self.world_verts(bpy.data.objects[floor_obj]))
@@ -314,8 +315,10 @@ class Rig:
             ev.to_mesh_clear()
         return out
 
-    def export(self, keep, colours, out, default="#2f3137", tex_gain=None, deform=None, preview=None, poses=None):
+    def export(self, keep, colours, out, default="#2f3137", tex_gain=None, deform=None, preview=None, poses=None, skeleton=True):
         """Merge `keep` objects (evaluated, posed) into one mesh with game materials and export a GLB.
+        skeleton: carry the rig's deform bones along (rested in this pose) with the mesh skinned to them, so the
+        game can animate the figure (see skeleton.py).
         colours: {source material name: "#hex" | None (keep its image texture) | "glow:#hex" (emissive)}.
         tex_gain: {image name: multiplier} brightens dark textures before packing.
         deform(name, verts): optional callback to adjust an object's world-space vertices (e.g. cape flare).
@@ -333,8 +336,13 @@ class Rig:
                 img.pixels.foreach_set(px.ravel())
                 img.update()
                 img.pack()
+        sk = None
+        if skeleton and self.rig:
+            from skeleton import Skeleton
+            sk = Skeleton.from_rig(self.rig)
         dg = bpy.context.evaluated_depsgraph_get()
         mats, mat_list = {}, []
+        groups = []
 
         def spec(src):
             return colours.get(src.name if src else "", default)
@@ -385,6 +393,8 @@ class Rig:
             flip = mw.determinant() < 0
             base = len(verts)
             wv = [mw @ v.co for v in me.vertices]
+            if sk:
+                groups.extend(sk.weights(o, me))
             if deform:
                 deform(name, wv)
             verts.extend(wv)
@@ -434,6 +444,8 @@ class Rig:
         me.color_attributes.active_color = me.color_attributes["Col"]
         ob = bpy.data.objects.new("figure", me)
         self.scene.collection.objects.link(ob)
+        if sk:
+            sk.bind(ob, groups)
         if pose_verts:
             ob.shape_key_add(name="Basis", from_mix=False)
             for pname, pv in pose_verts.items():
@@ -442,7 +454,7 @@ class Rig:
                 k.value = 0.0   # rest = the base pose (new keys can come in at full weight)
             me.update()
         for o in list(self.scene.objects):
-            if o is not ob:
+            if o is not ob and not (sk and o is sk.arm):
                 if o.animation_data:
                     o.animation_data.action = None  # e.g. keyed hide_render would un-hide it for the previews
                 try:
@@ -454,13 +466,16 @@ class Rig:
         for o in self.scene.objects:
             o.select_set(False)
         ob.select_set(True)
+        if sk:
+            sk.arm.select_set(True)
         bpy.context.view_layer.objects.active = ob
-        bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=True,
+        bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=not sk,
                                   export_yup=True, export_normals=True, export_texcoords=True, export_materials="EXPORT",
-                                  export_vertex_color="ACTIVE", export_animations=False, export_skins=False,
+                                  export_vertex_color="ACTIVE", export_animations=False, export_skins=bool(sk),
                                   export_morph=True, export_morph_normal=True,
                                   export_cameras=False, export_lights=False)
-        print(f"[arp] exported {out}: {len(faces)} faces, materials {[m.name for m in mat_list]}, poses {list(pose_verts)}")
+        print(f"[arp] exported {out}: {len(faces)} faces, materials {[m.name for m in mat_list]}, poses {list(pose_verts)}"
+              + (f", skeleton {len(sk.names)} bones" if sk else ""))
         if preview:
             self._preview(ob, verts, preview)
             for pname in pose_verts:

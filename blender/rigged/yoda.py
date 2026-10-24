@@ -35,4 +35,7 @@ for fc in {fc for v in ret["verts"] for fc in v.link_faces}:
     fc.material_index = len(me.materials) - 1
 bm.to_mesh(me)
 bm.free()
-f.export(OUT, preview=PREVIEW)
+# the skeleton's arms for walking: hands clasped on the hilt in front of him
+ARMS = {"shoulder.L": (8.5, 0.0, 46.0), "elbow.L": (11.0, -3.0, 39.0), "wrist.L": (3.0, -4.0, 35.6),
+        "shoulder.R": (-8.5, 0.0, 46.0), "elbow.R": (-11.0, -3.0, 39.0), "wrist.R": (-3.0, -4.0, 35.6)}
+f.export(OUT, preview=PREVIEW, joints=ARMS)

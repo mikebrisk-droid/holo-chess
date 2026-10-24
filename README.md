@@ -19,7 +19,7 @@ Open http://localhost:5173. `npm run build` produces a static site in `dist/`.
 
 The built figures, scenes, HDRIs and sounds in `public/` are stored with Git LFS. Install it before cloning (`brew install git-lfs`, then `git lfs install`) and `git clone` fetches them with the code.
 
-The original downloads that the Blender scripts build from (`assets/vendor/`: source models, rigs and scene packs, about 1.5 GB) are kept out of git. They're attached as two zips to the repo's private release `sources-2026-10-23`. You only need them to rebuild figures or scenes. From the repo root:
+The original downloads that the Blender scripts build from (`assets/vendor/`: source models, rigs and scene packs, about 1.3 GB) are kept out of git. They're attached as two zips to the repo's private release `sources-2026-10-23`. You only need them to rebuild figures or scenes. From the repo root:
 
 ```bash
 gh release download sources-2026-10-23 -R mikebrisk-droid/holo-chess -D /tmp/holochess-sources

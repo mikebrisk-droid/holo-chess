@@ -1,0 +1,20 @@
+{
+  "id": "grogu",
+  "name": "Grogu",
+  "side": "light",
+  "kind": "character",
+  "piece": "p",
+  "height": 1.0001,
+  "scale_bias": 0.6,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.6485,
+    -0.4987,
+    -0.0003,
+    0.9001,
+    0.4989,
+    1.0001
+  ],
+  "triangles": 21999
+}

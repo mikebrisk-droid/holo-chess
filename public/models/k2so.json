@@ -1,0 +1,24 @@
+{
+  "id": "k2so",
+  "name": "K-2SO",
+  "side": "light",
+  "kind": "character",
+  "piece": "n",
+  "height": 1.0,
+  "scale_bias": 1.15,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.1875,
+    -0.1026,
+    0.0,
+    0.1875,
+    0.122,
+    1.0
+  ],
+  "triangles": 30000,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "vader",
+  "name": "Darth Vader",
+  "side": "dark",
+  "kind": "character",
+  "piece": "k",
+  "height": 1.0002,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": true,
+  "bounds": [
+    -0.2334,
+    -0.3424,
+    0.0,
+    0.3911,
+    0.4511,
+    1.0002
+  ],
+  "triangles": 39999,
+  "face_z": 0.86,
+  "poses": [
+    "windup",
+    "swing",
+    "strike",
+    "choke"
+  ]
+}

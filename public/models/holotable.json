@@ -1,0 +1,18 @@
+{
+  "id": "holotable",
+  "name": "Hologame Table",
+  "side": "neutral",
+  "kind": "prop",
+  "piece": null,
+  "height": 0.4512,
+  "scale_bias": 1.0,
+  "bounds": [
+    -7.6,
+    -7.24,
+    -4.2,
+    7.6,
+    7.24,
+    0.4512
+  ],
+  "triangles": 31008
+}

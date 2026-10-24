@@ -1,0 +1,20 @@
+{
+  "id": "r2d2",
+  "name": "R2-D2",
+  "side": "light",
+  "kind": "character",
+  "piece": "r",
+  "height": 1.0,
+  "scale_bias": 0.88,
+  "source": "imported",
+  "auto_glow": true,
+  "bounds": [
+    -0.3234,
+    -0.2297,
+    0.0,
+    0.3234,
+    0.2147,
+    1.0
+  ],
+  "triangles": 30430
+}

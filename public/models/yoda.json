@@ -1,0 +1,21 @@
+{
+  "id": "yoda",
+  "name": "Yoda",
+  "side": "light",
+  "kind": "character",
+  "piece": "b",
+  "height": 1.0,
+  "scale_bias": 0.72,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.2087,
+    -0.2446,
+    -0.0001,
+    0.2251,
+    0.2062,
+    1.0
+  ],
+  "triangles": 40000,
+  "face_z": 0.82
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hopper",
+  "name": "Bulb Hopper",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "p",
+  "scale_bias": 1.0,
+  "height": 0.568,
+  "bounds": [
+    -0.3027,
+    -0.3359,
+    -0.0032,
+    0.3027,
+    0.2027,
+    0.568
+  ],
+  "triangles": 16000
+}

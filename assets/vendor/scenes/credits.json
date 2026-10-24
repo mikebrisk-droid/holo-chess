@@ -1,0 +1,111 @@
+{
+ "falcon": {
+  "title": "Star Wars Galaxies - YT1300 (Inside)",
+  "author": "Zorg_Sinister",
+  "authorUrl": "https://sketchfab.com/4130ff15fe394c239cc064b5286c43",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/star-wars-galaxies-yt1300-inside-400abf08c94e4b4e809fca0aa51a5e00"
+ },
+ "bridge": {
+  "title": "Star Destroyer Bridge (Star Wars)",
+  "author": "KLGaming",
+  "authorUrl": "https://sketchfab.com/klgaming",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/star-destroyer-bridge-star-wars-40656d2870fa43cba1b53785363611f7"
+ },
+ "homestead": {
+  "title": "Star Wars The Lars Homestead",
+  "author": "tegnemaskin",
+  "authorUrl": "https://sketchfab.com/tegnemaskin",
+  "license": "Free Standard",
+  "licenseUrl": "https://sketchfab.com/licenses",
+  "url": "https://sketchfab.com/3d-models/star-wars-the-lars-homestead-6143007fb48b431a90823e8ce9606f3d"
+ },
+ "cantina": {
+  "title": "Mos Eisley Cantina Star Wars",
+  "author": "AndreOrla",
+  "authorUrl": "https://sketchfab.com/andreorla",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/mos-eisley-cantina-star-wars-b7a8cd1783c9403486a216bdd16f3124"
+ },
+ "council": {
+  "title": "Jedi Council (baked)",
+  "author": "Elin",
+  "authorUrl": "https://sketchfab.com/ElinHohler",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/jedi-council-baked-a0dcc01e19b24903a7a7fb00684eed8f"
+ },
+ "mustafar": {
+  "title": "Star Wars - Mustafar Control Room",
+  "author": "lazae",
+  "authorUrl": "https://sketchfab.com/lazae",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/star-wars-mustafar-control-room-1e5f5e8a5bc546e1a778fc94fb452bda"
+ },
+ "briefing": {
+  "title": "Star Wars: Home One Briefing Room",
+  "author": "Daniel",
+  "authorUrl": "https://sketchfab.com/DanielAndersson",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/star-wars-home-one-briefing-room-4bf57f80b26843adbdf4bfa9080232e1"
+ },
+ "trench": {
+  "title": "Death Star Trench Run",
+  "author": "Daniel",
+  "authorUrl": "https://sketchfab.com/DanielAndersson",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/death-star-trench-run-9f2a107b73e44941b4978444ff65593a"
+ },
+ "geonosis": {
+  "title": "Geonosis Arena",
+  "author": "StrangeUsernames1",
+  "authorUrl": "https://sketchfab.com/StrangeUsernames1",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/geonosis-arena-797d475ee192467399c0ee6ee15b41ed"
+ },
+ "atat": {
+  "title": "Star Wars: AT-AT Battle",
+  "author": "Therealyton",
+  "authorUrl": "https://sketchfab.com/yton",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/star-wars-at-at-battle-29f9cba568ce4b1b8bd4a56379d200c8"
+ },
+ "isdhangar": {
+  "title": "imperial star destroyer hangar (fake 3D test)",
+  "author": "Elin",
+  "authorUrl": "https://sketchfab.com/ElinHohler",
+  "license": "CC Attribution",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://sketchfab.com/3d-models/imperial-star-destroyer-hangar-fake-3d-test-98a0b8049a224c6a80af804a563dc075"
+ },
+ "carbon": {
+  "title": "Carbon Freezing Chamber",
+  "author": "Dr. Jones",
+  "source": "SciFi3D archive (scifi3d_starwars_environments.rar)",
+  "url": "http://www.theforce.net/scifi3d/",
+  "license": "SciFi3D agreement: free for non-commercial fan use with credit"
+ },
+ "senate": {
+  "title": "Galactic Senate",
+  "author": "Scott S. Zier",
+  "source": "SciFi3D archive (scifi3d_starwars_environments.rar)",
+  "url": "http://www.theforce.net/scifi3d/",
+  "license": "SciFi3D agreement: free for non-commercial fan use with credit"
+ },
+ "mosespa": {
+  "title": "Mos Espa Arena",
+  "author": "Jason Malloy (original model), Mista (conversion), Sebastiaan van Halm (Cinema4D model), Topa (detail, textures, rocks)",
+  "source": "SciFi3D archive (scifi3d_starwars_environments.rar)",
+  "url": "http://www.theforce.net/scifi3d/",
+  "license": "SciFi3D agreement: free for non-commercial fan use with credit"
+ }
+}

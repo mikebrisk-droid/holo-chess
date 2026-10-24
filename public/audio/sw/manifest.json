@@ -1,0 +1,573 @@
+{
+ "source": "https://www.soundboard.com/sb/starwarsfx (board by Noah Chinn)",
+ "clips": [
+  {
+   "id": 963808,
+   "title": "Hyperdrive trouble",
+   "file": "hyperdrive-trouble.mp3",
+   "bytes": 75289,
+   "ok": true,
+   "seconds": 4.7
+  },
+  {
+   "id": 963809,
+   "title": "Jump to lightspeed",
+   "file": "jump-to-lightspeed.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963810,
+   "title": "Music - Asteroid chase",
+   "file": "music-asteroid-chase.mp3",
+   "bytes": 464665,
+   "ok": true,
+   "seconds": 29.04
+  },
+  {
+   "id": 963811,
+   "title": "Music - Falcon vs The TIE fighters",
+   "file": "music-falcon-vs-the-tie-fighters.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963812,
+   "title": "Quad-laser turret fire",
+   "file": "quad-laser-turret-fire.mp3",
+   "bytes": 7522,
+   "ok": true,
+   "seconds": 1.07
+  },
+  {
+   "id": 963807,
+   "title": "Music - Asteroid chase",
+   "file": "music-asteroid-chase-v2.mp3",
+   "bytes": 464665,
+   "ok": true,
+   "seconds": 29.04
+  },
+  {
+   "id": 963806,
+   "title": "Jump to lightspeed",
+   "file": "jump-to-lightspeed-v2.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963805,
+   "title": "Hyperdrive trouble",
+   "file": "hyperdrive-trouble-v2.mp3",
+   "bytes": 75289,
+   "ok": true,
+   "seconds": 4.7
+  },
+  {
+   "id": 963804,
+   "title": "Falcon landing",
+   "file": "falcon-landing.mp3",
+   "bytes": 50311,
+   "ok": true,
+   "seconds": 7.18
+  },
+  {
+   "id": 963803,
+   "title": "Falcon flyby 3",
+   "file": "falcon-flyby-3.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963802,
+   "title": "Falcon flyby 2",
+   "file": "falcon-flyby-2.mp3",
+   "bytes": 36596,
+   "ok": true,
+   "seconds": 5.22
+  },
+  {
+   "id": 963801,
+   "title": "Falcon flyby 1",
+   "file": "falcon-flyby-1.mp3",
+   "bytes": 124057,
+   "ok": true,
+   "seconds": 7.75
+  },
+  {
+   "id": 963784,
+   "title": "Abrupt Burst",
+   "file": "abrupt-burst.mp3",
+   "bytes": 10258,
+   "ok": true,
+   "seconds": 0.88
+  },
+  {
+   "id": 963785,
+   "title": "Alarmed Trill",
+   "file": "alarmed-trill.mp3",
+   "bytes": 10990,
+   "ok": true,
+   "seconds": 0.98
+  },
+  {
+   "id": 963786,
+   "title": "Building Freak Out",
+   "file": "building-freak-out.mp3",
+   "bytes": 26898,
+   "ok": true,
+   "seconds": 3.26
+  },
+  {
+   "id": 963787,
+   "title": "Curt Reply",
+   "file": "curt-reply.mp3",
+   "bytes": 19035,
+   "ok": true,
+   "seconds": 2.13
+  },
+  {
+   "id": 963788,
+   "title": "Happy Confirmation",
+   "file": "happy-confirmation.mp3",
+   "bytes": 10807,
+   "ok": true,
+   "seconds": 0.96
+  },
+  {
+   "id": 963789,
+   "title": "Happy Three-Chirp",
+   "file": "happy-three-chirp.mp3",
+   "bytes": 9527,
+   "ok": true,
+   "seconds": 0.78
+  },
+  {
+   "id": 963790,
+   "title": "Lonely Hello",
+   "file": "lonely-hello.mp3",
+   "bytes": 8695,
+   "ok": true,
+   "seconds": 1.32
+  },
+  {
+   "id": 963791,
+   "title": "Lonely singing",
+   "file": "lonely-singing.mp3",
+   "bytes": 21968,
+   "ok": true,
+   "seconds": 3.13
+  },
+  {
+   "id": 963792,
+   "title": "Pulling it Together",
+   "file": "pulling-it-together.mp3",
+   "bytes": 27630,
+   "ok": true,
+   "seconds": 3.36
+  },
+  {
+   "id": 963793,
+   "title": "Short Raspberry",
+   "file": "short-raspberry.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963794,
+   "title": "Sing Song Response",
+   "file": "sing-song-response.mp3",
+   "bytes": 13733,
+   "ok": true,
+   "seconds": 1.38
+  },
+  {
+   "id": 963795,
+   "title": "Startled Whoop",
+   "file": "startled-whoop.mp3",
+   "bytes": 15561,
+   "ok": true,
+   "seconds": 1.64
+  },
+  {
+   "id": 963796,
+   "title": "Stifled Laugh",
+   "file": "stifled-laugh.mp3",
+   "bytes": 10258,
+   "ok": true,
+   "seconds": 0.88
+  },
+  {
+   "id": 963797,
+   "title": "Testy Blowup",
+   "file": "testy-blowup.mp3",
+   "bytes": 15202,
+   "ok": true,
+   "seconds": 2.17
+  },
+  {
+   "id": 963798,
+   "title": "Unconvinced Grumbling",
+   "file": "unconvinced-grumbling.mp3",
+   "bytes": 12270,
+   "ok": true,
+   "seconds": 1.17
+  },
+  {
+   "id": 963799,
+   "title": "Upset Two-Tone",
+   "file": "upset-two-tone.mp3",
+   "bytes": 13733,
+   "ok": true,
+   "seconds": 1.38
+  },
+  {
+   "id": 963800,
+   "title": "WEEEOOOOWW!",
+   "file": "weeeooooww.mp3",
+   "bytes": 16293,
+   "ok": true,
+   "seconds": 1.74
+  },
+  {
+   "id": 963764,
+   "title": "TIE fighter explode",
+   "file": "tie-fighter-explode.mp3",
+   "bytes": 27454,
+   "ok": true,
+   "seconds": 3.92
+  },
+  {
+   "id": 963765,
+   "title": "TIE fighter fire 1",
+   "file": "tie-fighter-fire-1.mp3",
+   "bytes": 7305,
+   "ok": true,
+   "seconds": 1.04
+  },
+  {
+   "id": 963766,
+   "title": "TIE fighter fire 2",
+   "file": "tie-fighter-fire-2.mp3",
+   "bytes": 30783,
+   "ok": true,
+   "seconds": 4.39
+  },
+  {
+   "id": 963767,
+   "title": "TIE fighter fire 3",
+   "file": "tie-fighter-fire-3.mp3",
+   "bytes": 16587,
+   "ok": true,
+   "seconds": 2.37
+  },
+  {
+   "id": 963768,
+   "title": "TIE fighter flyby 1",
+   "file": "tie-fighter-flyby-1.mp3",
+   "bytes": 22047,
+   "ok": true,
+   "seconds": 3.15
+  },
+  {
+   "id": 963769,
+   "title": "TIE fighter flyby 2",
+   "file": "tie-fighter-flyby-2.mp3",
+   "bytes": 40975,
+   "ok": true,
+   "seconds": 5.85
+  },
+  {
+   "id": 963770,
+   "title": "TIE fighter flyby 3",
+   "file": "tie-fighter-flyby-3.mp3",
+   "bytes": 43341,
+   "ok": true,
+   "seconds": 6.19
+  },
+  {
+   "id": 963771,
+   "title": "TIE fighter flyby 4",
+   "file": "tie-fighter-flyby-4.mp3",
+   "bytes": 24413,
+   "ok": true,
+   "seconds": 3.48
+  },
+  {
+   "id": 963772,
+   "title": "TIE fighter flyby 5",
+   "file": "tie-fighter-flyby-5.mp3",
+   "bytes": 37153,
+   "ok": true,
+   "seconds": 5.3
+  },
+  {
+   "id": 963773,
+   "title": "TIE fighter flyby 6",
+   "file": "tie-fighter-flyby-6.mp3",
+   "bytes": 37517,
+   "ok": true,
+   "seconds": 5.36
+  },
+  {
+   "id": 963774,
+   "title": "X-Wing explode",
+   "file": "x-wing-explode.mp3",
+   "bytes": 15385,
+   "ok": true,
+   "seconds": 2.19
+  },
+  {
+   "id": 963775,
+   "title": "X-Wing fire",
+   "file": "x-wing-fire.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963776,
+   "title": "X-Wing fire 2",
+   "file": "x-wing-fire-2.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963777,
+   "title": "X-Wing fire 3",
+   "file": "x-wing-fire-3.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963778,
+   "title": "X-Wing flyby 1",
+   "file": "x-wing-flyby-1.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963779,
+   "title": "X-Wing flyby 2",
+   "file": "x-wing-flyby-2.mp3",
+   "bytes": 25625,
+   "ok": true,
+   "seconds": 3.66
+  },
+  {
+   "id": 963780,
+   "title": "X-Wing flyby 3",
+   "file": "x-wing-flyby-3.mp3",
+   "bytes": 35316,
+   "ok": true,
+   "seconds": 5.04
+  },
+  {
+   "id": 963781,
+   "title": "X-Wing flyby 4",
+   "file": "x-wing-flyby-4.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963782,
+   "title": "X-Wing flyby 5",
+   "file": "x-wing-flyby-5.mp3",
+   "bytes": 0,
+   "ok": false,
+   "note": "download blocked by a human-verification page"
+  },
+  {
+   "id": 963783,
+   "title": "X-Wing flyby 6",
+   "file": "x-wing-flyby-6.mp3",
+   "bytes": 21602,
+   "ok": true,
+   "seconds": 3.08
+  },
+  {
+   "id": 963756,
+   "title": "Battle alarm",
+   "file": "battle-alarm.mp3",
+   "bytes": 116322,
+   "ok": true,
+   "seconds": 16.61
+  },
+  {
+   "id": 963757,
+   "title": "Blast door",
+   "file": "blast-door.mp3",
+   "bytes": 33488,
+   "ok": true,
+   "seconds": 4.78
+  },
+  {
+   "id": 963758,
+   "title": "Com chatter",
+   "file": "com-chatter.mp3",
+   "bytes": 141922,
+   "ok": true,
+   "seconds": 20.27
+  },
+  {
+   "id": 963759,
+   "title": "Deactivating the tractor beam",
+   "file": "deactivating-the-tractor-beam.mp3",
+   "bytes": 304717,
+   "ok": true,
+   "seconds": 19.04
+  },
+  {
+   "id": 963760,
+   "title": "Stormtroopers on the move",
+   "file": "stormtroopers-on-the-move.mp3",
+   "bytes": 122487,
+   "ok": true,
+   "seconds": 7.65
+  },
+  {
+   "id": 963761,
+   "title": "Superlaser fire sequence",
+   "file": "superlaser-fire-sequence.mp3",
+   "bytes": 229067,
+   "ok": true,
+   "seconds": 14.32
+  },
+  {
+   "id": 963762,
+   "title": "Trash compactor 2",
+   "file": "trash-compactor-2.mp3",
+   "bytes": 476081,
+   "ok": true,
+   "seconds": 29.75
+  },
+  {
+   "id": 963763,
+   "title": "Trench tower cannons",
+   "file": "trench-tower-cannons.mp3",
+   "bytes": 115382,
+   "ok": true,
+   "seconds": 7.21
+  },
+  {
+   "id": 963751,
+   "title": "Bar Fight",
+   "file": "bar-fight.mp3",
+   "bytes": 136436,
+   "ok": true,
+   "seconds": 19.49
+  },
+  {
+   "id": 963752,
+   "title": "Bar cheer",
+   "file": "bar-cheer.mp3",
+   "bytes": 58722,
+   "ok": true,
+   "seconds": 8.39
+  },
+  {
+   "id": 963753,
+   "title": "Cantina band",
+   "file": "cantina-band.mp3",
+   "bytes": 193122,
+   "ok": true,
+   "seconds": 27.59
+  },
+  {
+   "id": 963754,
+   "title": "Cantina band 2",
+   "file": "cantina-band-2.mp3",
+   "bytes": 191111,
+   "ok": true,
+   "seconds": 27.3
+  },
+  {
+   "id": 963755,
+   "title": "Cantina band 3",
+   "file": "cantina-band-3.mp3",
+   "bytes": 196596,
+   "ok": true,
+   "seconds": 28.08
+  },
+  {
+   "id": 963741,
+   "title": "AT-ST",
+   "file": "at-st.mp3",
+   "bytes": 81109,
+   "ok": true,
+   "seconds": 5.07
+  },
+  {
+   "id": 963742,
+   "title": "Landspeeder accelerate",
+   "file": "landspeeder-accelerate.mp3",
+   "bytes": 107728,
+   "ok": true,
+   "seconds": 15.39
+  },
+  {
+   "id": 963743,
+   "title": "Landspeeder approach",
+   "file": "landspeeder-approach.mp3",
+   "bytes": 192704,
+   "ok": true,
+   "seconds": 12.04
+  },
+  {
+   "id": 963744,
+   "title": "Landspeeder decelerate",
+   "file": "landspeeder-decelerate.mp3",
+   "bytes": 135026,
+   "ok": true,
+   "seconds": 8.44
+  },
+  {
+   "id": 963745,
+   "title": "Sail barge",
+   "file": "sail-barge.mp3",
+   "bytes": 38059,
+   "ok": true,
+   "seconds": 5.43
+  },
+  {
+   "id": 963746,
+   "title": "Sandcrawler",
+   "file": "sandcrawler.mp3",
+   "bytes": 74265,
+   "ok": true,
+   "seconds": 10.61
+  },
+  {
+   "id": 963747,
+   "title": "Speeder bike flyby",
+   "file": "speeder-bike-flyby.mp3",
+   "bytes": 45739,
+   "ok": true,
+   "seconds": 6.53
+  },
+  {
+   "id": 963748,
+   "title": "Speeder bike startup",
+   "file": "speeder-bike-startup.mp3",
+   "bytes": 53785,
+   "ok": true,
+   "seconds": 7.68
+  },
+  {
+   "id": 963749,
+   "title": "Speeder bike whoop",
+   "file": "speeder-bike-whoop.mp3",
+   "bytes": 28551,
+   "ok": true,
+   "seconds": 4.08
+  }
+ ]
+}

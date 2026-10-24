@@ -1,0 +1,20 @@
+{
+  "id": "atst",
+  "name": "AT-ST Walker",
+  "side": "dark",
+  "kind": "prop",
+  "piece": "r",
+  "height": 1.0,
+  "scale_bias": 1.12,
+  "source": "imported",
+  "auto_glow": true,
+  "bounds": [
+    -0.2576,
+    -0.5227,
+    0.0,
+    0.2576,
+    0.268,
+    1.0
+  ],
+  "triangles": 44999
+}

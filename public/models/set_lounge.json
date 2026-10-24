@@ -1,0 +1,18 @@
+{
+  "id": "set_lounge",
+  "name": "Freighter Lounge",
+  "side": "neutral",
+  "kind": "set",
+  "piece": null,
+  "height": 11.9,
+  "scale_bias": 1.0,
+  "bounds": [
+    -19.7255,
+    -19.7559,
+    -4.3346,
+    19.8,
+    19.7559,
+    11.9
+  ],
+  "triangles": 52384
+}

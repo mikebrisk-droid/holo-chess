@@ -1,0 +1,18 @@
+{
+  "id": "fangbeast",
+  "name": "Fangbeast",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "n",
+  "scale_bias": 1.0,
+  "height": 0.6064,
+  "bounds": [
+    -0.3069,
+    -0.4175,
+    -0.0074,
+    0.2923,
+    0.4252,
+    0.6064
+  ],
+  "triangles": 16000
+}

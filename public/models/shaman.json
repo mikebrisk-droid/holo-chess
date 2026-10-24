@@ -1,0 +1,18 @@
+{
+  "id": "shaman",
+  "name": "Bone Shaman",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "b",
+  "scale_bias": 1.0,
+  "height": 1.1994,
+  "bounds": [
+    -0.2195,
+    -0.3218,
+    -0.0077,
+    0.3328,
+    0.26,
+    1.1994
+  ],
+  "triangles": 16000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "towerworm",
+  "name": "Tower Worm",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "r",
+  "scale_bias": 1.0,
+  "height": 0.9712,
+  "bounds": [
+    -0.3811,
+    -0.3842,
+    -0.0197,
+    0.3933,
+    0.272,
+    0.9712
+  ],
+  "triangles": 16000
+}

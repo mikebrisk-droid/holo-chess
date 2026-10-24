@@ -1,0 +1,21 @@
+{
+  "id": "trooper",
+  "name": "First Order Stormtrooper",
+  "side": "dark",
+  "kind": "character",
+  "piece": "p",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.1705,
+    -0.2687,
+    0.0,
+    0.1508,
+    0.1683,
+    1.0
+  ],
+  "triangles": 24000,
+  "face_z": 0.9
+}

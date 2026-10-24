@@ -1,0 +1,26 @@
+{
+  "id": "maul",
+  "name": "Darth Maul",
+  "side": "dark",
+  "kind": "character",
+  "piece": "b",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": true,
+  "bounds": [
+    -0.6726,
+    -0.2853,
+    0.0,
+    0.2979,
+    0.4564,
+    1.0
+  ],
+  "triangles": 11257,
+  "face_z": 0.86,
+  "poses": [
+    "windup",
+    "swing",
+    "strike"
+  ]
+}

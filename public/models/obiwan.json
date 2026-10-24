@@ -1,0 +1,26 @@
+{
+  "id": "obiwan",
+  "name": "Obi-Wan Kenobi",
+  "side": "light",
+  "kind": "character",
+  "piece": "k",
+  "height": 1.0,
+  "scale_bias": 1.15,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.1977,
+    -0.3633,
+    0.0,
+    0.1977,
+    0.1371,
+    1.0
+  ],
+  "triangles": 7115,
+  "face_z": 0.88,
+  "poses": [
+    "windup",
+    "swing",
+    "strike"
+  ]
+}

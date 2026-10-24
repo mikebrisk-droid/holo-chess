@@ -1,0 +1,18 @@
+{
+  "id": "deathstar",
+  "name": "Death Star",
+  "side": "dark",
+  "kind": "prop",
+  "piece": "r",
+  "scale_bias": 1.0,
+  "height": 0.9538,
+  "bounds": [
+    -0.3016,
+    -0.3055,
+    0.0,
+    0.3033,
+    0.2982,
+    0.9538
+  ],
+  "triangles": 15340
+}

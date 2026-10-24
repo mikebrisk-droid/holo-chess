@@ -1,0 +1,14 @@
+node_modules
+dist
+blender/**/__pycache__
+.DS_Store
+.claude/settings.local.json
+
+# render sheets the Blender scripts regenerate on every build
+blender/previews/
+
+# original downloads (models, rigs, scene packs: ~2.8 GB) stay out of git; only their credits are tracked
+assets/vendor/**
+!assets/vendor/scenes/
+!assets/vendor/scenes/credits.json
+assets/ai/raw/

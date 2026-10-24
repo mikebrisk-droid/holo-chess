@@ -1,0 +1,24 @@
+{
+  "id": "c3po",
+  "name": "C-3PO",
+  "side": "light",
+  "kind": "character",
+  "piece": "b",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.2319,
+    -0.0837,
+    0.0,
+    0.2319,
+    0.1171,
+    1.0
+  ],
+  "triangles": 8920,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

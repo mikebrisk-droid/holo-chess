@@ -1,0 +1,25 @@
+{
+  "id": "grievous",
+  "name": "General Grievous",
+  "side": "dark",
+  "kind": "character",
+  "piece": "k",
+  "height": 1.0,
+  "scale_bias": 1.5,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.4284,
+    -0.3006,
+    0.0,
+    0.393,
+    0.1282,
+    1.0
+  ],
+  "triangles": 44999,
+  "poses": [
+    "windup",
+    "swing",
+    "strike"
+  ]
+}

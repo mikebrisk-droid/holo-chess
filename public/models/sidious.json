@@ -1,0 +1,25 @@
+{
+  "id": "sidious",
+  "name": "Darth Sidious",
+  "side": "dark",
+  "kind": "character",
+  "piece": "q",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.3035,
+    -0.4258,
+    0.0,
+    0.2854,
+    0.2938,
+    1.0
+  ],
+  "triangles": 40000,
+  "face_z": 0.9,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

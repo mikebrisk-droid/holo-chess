@@ -1,0 +1,18 @@
+{
+  "id": "monnok",
+  "name": "Monnok",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "p",
+  "scale_bias": 1.0,
+  "height": 0.5908,
+  "bounds": [
+    -0.3896,
+    -0.2486,
+    0.0119,
+    0.3896,
+    0.3101,
+    0.5908
+  ],
+  "triangles": 16000
+}

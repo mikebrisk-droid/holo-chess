@@ -1,0 +1,19 @@
+{
+  "id": "emperor",
+  "name": "Emperor Palpatine",
+  "side": "dark",
+  "kind": "character",
+  "piece": "q",
+  "scale_bias": 1.0,
+  "face_z": 0.86,
+  "height": 0.9924,
+  "bounds": [
+    -0.3325,
+    -0.4924,
+    0.0,
+    0.3296,
+    0.3156,
+    0.9924
+  ],
+  "triangles": 25920
+}

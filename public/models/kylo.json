@@ -1,0 +1,26 @@
+{
+  "id": "kylo",
+  "name": "Kylo Ren",
+  "side": "dark",
+  "kind": "character",
+  "piece": "b",
+  "height": 1.0,
+  "scale_bias": 1.05,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.2586,
+    -0.5384,
+    0.0,
+    0.2586,
+    0.1586,
+    1.0
+  ],
+  "triangles": 7559,
+  "face_z": 0.9,
+  "poses": [
+    "windup",
+    "swing",
+    "strike"
+  ]
+}

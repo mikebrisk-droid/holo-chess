@@ -1,0 +1,24 @@
+{
+  "id": "b2",
+  "name": "B2 Super Battle Droid",
+  "side": "dark",
+  "kind": "character",
+  "piece": "n",
+  "height": 1.0,
+  "scale_bias": 1.1,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.3654,
+    -0.274,
+    0.0,
+    0.3042,
+    0.1778,
+    1.0
+  ],
+  "triangles": 13388,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

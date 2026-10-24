@@ -1,0 +1,25 @@
+{
+  "id": "jarjar",
+  "name": "Jar Jar Binks",
+  "side": "light",
+  "kind": "character",
+  "piece": "n",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.2232,
+    -0.1682,
+    0.0,
+    0.2232,
+    0.1729,
+    1.0
+  ],
+  "triangles": 2926,
+  "face_z": 0.9,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "crawler",
+  "name": "Curlstalk Crawler",
+  "side": "neutral",
+  "kind": "monster",
+  "piece": "p",
+  "scale_bias": 1.0,
+  "height": 0.6364,
+  "bounds": [
+    -0.2244,
+    -0.1918,
+    0.007,
+    0.2244,
+    0.1849,
+    0.6364
+  ],
+  "triangles": 15852
+}

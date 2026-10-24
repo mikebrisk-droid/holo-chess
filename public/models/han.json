@@ -1,0 +1,25 @@
+{
+  "id": "han",
+  "name": "Han Solo",
+  "side": "light",
+  "kind": "character",
+  "piece": "n",
+  "height": 1.0,
+  "scale_bias": 1.05,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.1773,
+    -0.0835,
+    0.0,
+    0.1773,
+    0.1209,
+    1.0
+  ],
+  "triangles": 30000,
+  "face_z": 0.9,
+  "poses": [
+    "windup",
+    "strike"
+  ]
+}

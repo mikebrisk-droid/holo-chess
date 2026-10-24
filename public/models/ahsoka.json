@@ -1,0 +1,26 @@
+{
+  "id": "ahsoka",
+  "name": "Ahsoka Tano",
+  "side": "light",
+  "kind": "character",
+  "piece": "q",
+  "height": 1.0,
+  "scale_bias": 1.0,
+  "source": "imported",
+  "auto_glow": false,
+  "bounds": [
+    -0.3253,
+    -0.2815,
+    0.0,
+    0.3231,
+    0.1606,
+    1.0
+  ],
+  "triangles": 39999,
+  "face_z": 0.88,
+  "poses": [
+    "windup",
+    "swing",
+    "strike"
+  ]
+}

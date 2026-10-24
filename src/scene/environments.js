@@ -12,16 +12,12 @@ export const ENVIRONMENTS = {
   lounge: { name: 'Freighter Lounge', desc: 'The hold of a battered light freighter.', create: createLounge },
   space: { name: 'Deep Space', desc: 'Adrift among nebulae and a ringed gas giant.', create: createSpace },
   desert: { name: 'Twin Suns', desc: 'A desert homestead at binary sunset.', create: createDesert },
-  hangar: { name: 'Hangar Bay', desc: 'Star-destroyer hangar with a magnetic shield.', create: createHangar },
-  ice: { name: 'Ice Cavern', desc: 'A frozen rebel outpost carved into a glacier.', create: createIce },
   void: { name: 'Holo Grid', desc: 'Minimal training simulation — maximum focus.', create: createVoid },
   // downloaded scenes (blender/import_scenes.sh; see glbSet below). `credit` shows in Settings › Scene.
   falcon: { name: "Falcon Hold", desc: "The Millennium Falcon’s curved main hold — holochess’s home.", create: glbSet('falcon', { sky: '#cfe0ff', ground: '#3a2c22', hemi: 0.75, key: '#ffe2b8', keyIntensity: 150, accents: [['#5fb8ff', 80, -10, 5, -12], ['#ff9a52', 60, 12, 3, -6]], bg: '#07090c', fog: 0.008, exposure: 1.1, dust: '#ffe8c8' }),
     credit: "Star Wars Galaxies - YT1300 (Inside) by Zorg_Sinister (CC Attribution) — https://sketchfab.com/3d-models/star-wars-galaxies-yt1300-inside-400abf08c94e4b4e809fca0aa51a5e00" },
   bridge: { name: "Star Destroyer Bridge", desc: "The command deck of an Imperial Star Destroyer, stars beyond the viewports.", create: glbSet('bridge', { base: 'space', hide: ['platform'], lights: true, sky: '#9fb4d8', ground: '#1a1d24', hemi: 0.6, key: '#e8f0ff', keyIntensity: 150, accents: [['#7fb2ff', 60, 0, 6, -20]], maxDistance: 26 }),
     credit: "Star Destroyer Bridge (Star Wars) by KLGaming (CC Attribution) — https://sketchfab.com/3d-models/star-destroyer-bridge-star-wars-40656d2870fa43cba1b53785363611f7" },
-  cantina: { name: "Mos Eisley Cantina", desc: "A wretched hive of scum and villainy. Mind the bar.", create: glbSet('cantina', { sky: '#ffd9a8', ground: '#3a2618', hemi: 0.6, key: '#ffcf99', keyIntensity: 160, accents: [['#ff8a3c', 60, 10, 4, 6], ['#4fb0ff', 30, -12, 5, -8]], bg: '#0c0805', fog: 0.01, exposure: 1.1, dust: '#ffd8a8' }),
-    credit: "Mos Eisley Cantina Star Wars by AndreOrla (CC Attribution) — https://sketchfab.com/3d-models/mos-eisley-cantina-star-wars-b7a8cd1783c9403486a216bdd16f3124" },
   council: { name: "Jedi Council", desc: "The High Council chamber atop the Jedi Temple, Coruscant at dusk.", create: glbSet('council', { unlit: true, skyboxScale: 0.1, sky: '#ffe4c8', ground: '#2a2420', hemi: 0.7, key: '#ffe9d0', keyIntensity: 130, bg: '#1a1420', fog: false, maxDistance: 26 }),
     credit: "Jedi Council (baked) by Elin (CC Attribution) — https://sketchfab.com/3d-models/jedi-council-baked-a0dcc01e19b24903a7a7fb00684eed8f" },
   mustafar: { name: "Mustafar Control Room", desc: "The Separatist bunker on the lava planet. Rivers of fire outside.", create: glbSet('mustafar', { sky: '#ffb38a', ground: '#2a0d06', hemi: 0.18, key: '#ffd2b0', keyIntensity: 75, accents: [['#ff5a1a', 45, 14, 2, 0], ['#ff7a2a', 30, -12, 3, 6]], bg: '#b8400c', fogColor: '#2a0a02', fog: 0.006, exposure: 0.85, envIntensity: 0.1, envMap: 0.15, maxDistance: 14, dust: '#ff9a52' }),
@@ -30,21 +26,13 @@ export const ENVIRONMENTS = {
     credit: "Star Wars: Home One Briefing Room by Daniel (CC Attribution) — https://sketchfab.com/3d-models/star-wars-home-one-briefing-room-4bf57f80b26843adbdf4bfa9080232e1" },
   trench: { name: "Death Star Trench", desc: "Down in the meridian trench. Stay on target.", create: glbSet('trench', { base: 'space', hide: ['platform'], lights: true, sky: '#aab8d0', ground: '#151820', hemi: 0.55, key: '#f0f4ff', keyIntensity: 150, accents: [['#ff4030', 40, 0, 8, -30]], maxDistance: 28 }),
     credit: "Death Star Trench Run by Daniel (CC Attribution) — https://sketchfab.com/3d-models/death-star-trench-run-9f2a107b73e44941b4978444ff65593a" },
-  homestead: { name: "Lars Homestead", desc: "The moisture farm on Tatooine, under the twin suns.", create: glbSet('homestead', { base: 'desert', hide: ['pad', 'vaporator'] }),
-    credit: "Star Wars The Lars Homestead by tegnemaskin (Free Standard) — https://sketchfab.com/3d-models/star-wars-the-lars-homestead-6143007fb48b431a90823e8ce9606f3d" },
-  atat: { name: "Battle of Hoth", desc: "In front of the Rebel trench line as the walkers advance.", create: glbSet('atat', { sky: '#e8f2ff', ground: '#9aa8b8', hemi: 0.75, key: '#ffffff', keyIntensity: 140, bg: '#c8d4e2', fog: 0.0014, exposure: 0.9, emissive: 0.35, maxDistance: 30, dust: '#ffffff' }),
-    credit: "Star Wars: AT-AT Battle by Therealyton (CC Attribution) — https://sketchfab.com/3d-models/star-wars-at-at-battle-29f9cba568ce4b1b8bd4a56379d200c8" },
   geonosis: { name: "Geonosis Arena", desc: "The execution arena, where the Clone Wars began.", create: glbSet('geonosis', { base: 'desert', hide: ['ground', 'mesa', 'vaporator', 'pad'], maxDistance: 30 }),
     credit: "Geonosis Arena by StrangeUsernames1 (CC Attribution) — https://sketchfab.com/3d-models/geonosis-arena-797d475ee192467399c0ee6ee15b41ed" },
   isdhangar: { name: 'Star Destroyer Hangar', desc: 'On a catwalk over an Imperial hangar deck.', create: glbSet('isdhangar', { unlit: true, cullBack: false, sky: '#c8d4ff', ground: '#22262e', hemi: 0.7, key: '#eef2ff', keyIntensity: 140, bg: '#000000', fog: false, maxDistance: 26 }),
     credit: "imperial star destroyer hangar (fake 3D test) by Elin (CC Attribution) — https://sketchfab.com/3d-models/imperial-star-destroyer-hangar-fake-3d-test-98a0b8049a224c6a80af804a563dc075" },
   // from the SciFi3D archive (.3ds converted with assimp; see blender/import_scenes.sh)
-  carbon: { name: "Carbon-Freezing Chamber", desc: "Cloud City’s freezing platform, beside the pit where Han was frozen.", create: glbSet('carbon', { sky: '#ffb48a', ground: '#24120a', hemi: 0.5, key: '#ffcf9e', keyIntensity: 120, accents: [['#ff5a1a', 90, 17.5, -2, 0], ['#ff3a12', 40, -14, 8, -12]], bg: '#090504', fogColor: '#1c0c06', fog: 0.012, emissive: 0.6, maxDistance: 18, dust: '#ffc8a0' }),
-    credit: "Carbon Freezing Chamber by Dr. Jones (SciFi3D, non-commercial) — http://www.theforce.net/scifi3d/" },
   senate: { name: "Galactic Senate", desc: "On the Chancellor’s podium, ringed by a thousand delegation pods.", create: glbSet('senate', { sky: '#dce6ff', ground: '#2c3038', hemi: 0.65, key: '#f4f6ff', keyIntensity: 130, accents: [['#8fb4ff', 50, 0, 10, 0]], bg: '#0a0c12', fog: 0.004, maxDistance: 26 }),
     credit: "Galactic Senate by Scott S. Zier (SciFi3D, non-commercial) — http://www.theforce.net/scifi3d/" },
-  mosespa: { name: "Mos Espa Arena", desc: "On the sand before the grandstands. Boonta Eve race day.", create: glbSet('mosespa', { base: 'desert', hide: ['ground', 'vaporator', 'pad'], maxDistance: 28 }),
-    credit: "Mos Espa Arena by Jason Malloy, Mista, Sebastiaan van Halm and Topa (SciFi3D, non-commercial) — http://www.theforce.net/scifi3d/" },
   // 360° HDRI panoramas (see hdriSet below)
   wreck: { name: "Star Destroyer Wreck", desc: "Inside a fallen Star Destroyer, half buried in the sands of Jakku.", create: hdriSet('wreck', { dust: '#ffd2a0' }), credit: HDRI_CREDIT },
   dshangar: { name: "Death Star Hangar", desc: "The docking bay where the tractor beam pulled the Falcon in.", create: hdriSet('dshangar', { yaw: -78 }), credit: HDRI_CREDIT },
@@ -413,148 +401,6 @@ function createDesert() {
       sky.material.uniforms.uTime.value = t;
       dust.userData.drift(dt * 3, t);
     },
-  });
-}
-
-// ------------------------------------------------------------------ Hangar bay
-function createHangar() {
-  const group = new THREE.Group();
-  const floorTex = canvasTexture(1024, 1024, (g, w, h) => {
-    g.fillStyle = '#2a2e35'; g.fillRect(0, 0, w, h);
-    const n = 8, s = w / n;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-      const v = 38 + Math.random() * 10;
-      g.fillStyle = `rgb(${v},${v + 3},${v + 8})`; g.fillRect(i * s + 3, j * s + 3, s - 6, s - 6);
-      if (Math.random() < 0.3) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(i * s + s * 0.2, j * s + s * 0.45, s * 0.6, s * 0.1); }
-    }
-  }, { repeat: [16, 16] });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.38, metalness: 0.6 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR; floor.receiveShadow = true;
-  group.add(floor);
-  const wallMat = new THREE.MeshStandardMaterial({ color: '#3a3f47', roughness: 0.6, metalness: 0.5 });
-  const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.8, 2.2) });
-  const W = 60, D = 46, H = 26;
-  // back wall + side walls with ribs
-  const back = new THREE.Mesh(new THREE.BoxGeometry(W * 2, H, 1), wallMat); back.position.set(0, FLOOR + H / 2, D); group.add(back);
-  for (const sx of [-1, 1]) {
-    const side = new THREE.Mesh(new THREE.BoxGeometry(1, H, D * 2), wallMat); side.position.set(sx * W, FLOOR + H / 2, 0); group.add(side);
-    for (let z = -D + 6; z < D; z += 9) {
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(2.4, H, 2.2), wallMat); rib.position.set(sx * (W - 1.2), FLOOR + H / 2, z); group.add(rib);
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.3, H * 0.7, 0.3), lightMat); strip.position.set(sx * (W - 2.5), FLOOR + H * 0.45, z); group.add(strip);
-    }
-  }
-  // ceiling with light strips
-  const ceil = new THREE.Mesh(new THREE.BoxGeometry(W * 2, 1, D * 2), wallMat); ceil.position.set(0, FLOOR + H, 0); group.add(ceil);
-  for (let x = -W + 10; x < W; x += 12) {
-    const s = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.2, D * 1.8), lightMat); s.position.set(x, FLOOR + H - 0.6, 0); group.add(s);
-  }
-  // magnetic shield opening toward -Z with starfield beyond
-  const frameMat = new THREE.MeshStandardMaterial({ color: '#4a505a', roughness: 0.5, metalness: 0.6 });
-  const top = new THREE.Mesh(new THREE.BoxGeometry(W * 2, 5, 3), frameMat); top.position.set(0, FLOOR + H - 2.5, -D); group.add(top);
-  const shieldMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 } },
-    vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-    fragmentShader: /* glsl */ `uniform float uTime; varying vec2 vUv; ${GLSL_NOISE}
-      void main(){ float n = fbm(vec3(vUv * vec2(12.0, 5.0), uTime * 0.15)); float e = pow(1.0 - abs(vUv.y - 0.5) * 2.0, 0.3);
-      float lines = 0.5 + 0.5 * sin(vUv.y * 240.0 + uTime * 2.0);
-      gl_FragColor = vec4(vec3(0.25, 0.55, 1.0) * (n * 0.5 + 0.08 * lines), (0.05 + n * 0.18) * e); }`,
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-  });
-  const shield = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, H - 5), shieldMat);
-  shield.position.set(0, FLOOR + (H - 5) / 2, -D); group.add(shield);
-  const stars = makeStars(5000, 500); group.add(stars);
-  // hazard stripe at the opening
-  const hazTex = canvasTexture(512, 32, (g, w, h) => { g.fillStyle = '#1a1a1a'; g.fillRect(0, 0, w, h); g.fillStyle = '#d9a520'; for (let x = -32; x < w; x += 32) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 16, 0); g.lineTo(x + 32, 0); g.lineTo(x + 16, h); g.fill(); } }, { repeat: [12, 1] });
-  const haz = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, 1.4), new THREE.MeshStandardMaterial({ map: hazTex, roughness: 0.7 }));
-  haz.rotation.x = -Math.PI / 2; haz.position.set(0, FLOOR + 0.01, -D + 2); group.add(haz);
-  // cargo crates and a gantry
-  const crateMat = new THREE.MeshStandardMaterial({ color: '#59606b', roughness: 0.6, metalness: 0.4 });
-  for (const [x, z, s] of [[-22, 14, 3], [-25, 18, 2.2], [24, 20, 3.4], [27, 15, 2], [-30, -10, 2.6], [32, -16, 3]]) {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), crateMat); c.position.set(x, FLOOR + s / 2, z); c.castShadow = c.receiveShadow = true; group.add(c);
-  }
-  // simple shuttle silhouette parked in the distance
-  const hull = new THREE.MeshStandardMaterial({ color: '#c9ccd2', roughness: 0.45, metalness: 0.3 });
-  const shuttle = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(4, 3.2, 8), hull); body.position.y = 3; shuttle.add(body);
-  const cock = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.7, 3, 8), hull); cock.rotation.x = Math.PI / 2; cock.position.set(0, 3, -5); shuttle.add(cock);
-  const wingT = new THREE.Mesh(new THREE.BoxGeometry(0.5, 9, 4), hull); wingT.position.set(0, 9, 1); shuttle.add(wingT);
-  for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.5, 8, 4), hull); w.position.set(sx * 3.5, -1.5, 1); w.rotation.z = sx * 0.35; shuttle.add(w); }
-  shuttle.position.set(-26, FLOOR + 3, -18); shuttle.rotation.y = 0.8; shuttle.scale.setScalar(1.3);
-  shuttle.traverse((o) => { o.castShadow = true; });
-  group.add(shuttle);
-  // lights
-  group.add(new THREE.HemisphereLight('#c8d8ff', '#20242a', 0.9));
-  const key = new THREE.DirectionalLight('#e8f0ff', 1.8); key.position.set(8, 30, 12); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
-  Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 80 }); key.shadow.bias = -0.0005;
-  group.add(key);
-  const blue = new THREE.PointLight('#4a8cff', 120, 60, 1.4); blue.position.set(0, 4, -30); group.add(blue);
-  return base(group, {
-    background: new THREE.Color('#000000'),
-    fog: new THREE.Fog('#10141a', 40, 160),
-    exposure: 1.0,
-    envIntensity: 0.8,
-    update(dt, t) {
-      shieldMat.uniforms.uTime.value = t;
-      stars.material.uniforms.uTime.value = t;
-    },
-  });
-}
-
-// ------------------------------------------------------------------ Ice cavern
-function createIce() {
-  const group = new THREE.Group();
-  const caveGeo = new THREE.SphereGeometry(28, 120, 80);
-  const cp = caveGeo.attributes.position;
-  const v = new THREE.Vector3();
-  for (let i = 0; i < cp.count; i++) {
-    v.fromBufferAttribute(cp, i);
-    const n = Math.sin(v.x * 0.35) * Math.cos(v.z * 0.3) * 2.2 + Math.sin(v.y * 0.5 + v.x * 0.2) * 1.6 + Math.sin(v.z * 0.9 + v.y) * 0.5;
-    v.multiplyScalar(1 + n / 28);
-    if (v.y < FLOOR) v.y = FLOOR - 0.05 + Math.sin(v.x * 0.3) * 0.15;
-    v.y *= v.y > 0 ? 0.55 : 1;
-    cp.setXYZ(i, v.x, v.y, v.z);
-  }
-  caveGeo.computeVertexNormals();
-  const iceMat = new THREE.MeshStandardMaterial({ color: '#6f9bb4', roughness: 0.35, metalness: 0.1, side: THREE.BackSide, flatShading: true, emissive: '#06182a', emissiveIntensity: 0.5 });
-  group.add(new THREE.Mesh(caveGeo, iceMat));
-  // icicles
-  const icicleMat = new THREE.MeshStandardMaterial({ color: '#9cc6dc', roughness: 0.15, transparent: true, opacity: 0.8 });
-  for (let i = 0; i < 70; i++) {
-    const a = Math.random() * Math.PI * 2, r = 8 + Math.random() * 16;
-    const len = 1 + Math.random() * 3.5;
-    const ic = new THREE.Mesh(new THREE.ConeGeometry(0.15 + Math.random() * 0.25, len, 6), icicleMat);
-    ic.rotation.x = Math.PI;
-    ic.position.set(Math.cos(a) * r, 11 - r * 0.25 - len / 2, Math.sin(a) * r);
-    group.add(ic);
-  }
-  // snow floor
-  const snow = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: '#a9bfcc', roughness: 0.95 }));
-  snow.rotation.x = -Math.PI / 2; snow.position.y = FLOOR; snow.receiveShadow = true;
-  group.add(snow);
-  // outpost light pylons
-  const pyMat = new THREE.MeshStandardMaterial({ color: '#7d848e', metalness: 0.6, roughness: 0.4 });
-  const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.3, 0.9) });
-  for (const [x, z] of [[-12, -9], [13, -7], [-10, 11], [11, 12]]) {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 5, 10), pyMat); pole.position.set(x, FLOOR + 2.5, z); group.add(pole);
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.3, 0.5), lampMat); lamp.position.set(x, FLOOR + 5, z); group.add(lamp);
-    const pl = new THREE.PointLight('#ffc98a', 30, 22, 1.6); pl.position.set(x, FLOOR + 4.6, z); group.add(pl);
-  }
-  group.add(new THREE.HemisphereLight('#9fd0ff', '#2a3a48', 0.45));
-  const key = new THREE.DirectionalLight('#dff2ff', 0.9); key.position.set(-5, 20, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
-  Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); group.add(key);
-  const snowfall = makeDust(900, 20, '#dff2ff', { height: 14, y0: -4.2, size: 0.05 });
-  snowfall.userData.drift = (dt) => {
-    const a = snowfall.geometry.attributes.position.array;
-    for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * 0.6; a[i] += Math.sin(a[i + 1] + i) * dt * 0.1; if (a[i + 1] < FLOOR) a[i + 1] = FLOOR + 14; }
-    snowfall.geometry.attributes.position.needsUpdate = true;
-  };
-  group.add(snowfall);
-  return base(group, {
-    background: new THREE.Color('#0c1a24'),
-    fog: new THREE.FogExp2('#2a4558', 0.03),
-    exposure: 0.85,
-    envIntensity: 0.5,
-    update(dt, t) { snowfall.userData.drift(dt, t); },
   });
 }
 

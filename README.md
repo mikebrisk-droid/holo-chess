@@ -27,7 +27,7 @@ unzip -o /tmp/holochess-sources/holochess-sources-figures.zip -d .
 unzip -o /tmp/holochess-sources/holochess-sources-scenes.zip -d .
 ```
 
-Of the SciFi3D pack only the three environments the game uses are kept. When the downloads change, zip `assets/vendor/` again and upload the zips as a new release (each file must stay under 2 GiB).
+Of the SciFi3D pack only the environments the game uses are kept. When the downloads change, zip `assets/vendor/` again and upload the zips as a new release (each file must stay under 2 GiB).
 
 ## Playing
 
@@ -56,7 +56,7 @@ An optional action camera swoops in on captures.
 ### Settings
 
 - **Scene**:
-  - Background sets: Freighter Lounge, Deep Space, Twin Suns, Hangar Bay, Ice Cavern, Holo Grid, plus the downloaded scenes below (Falcon hold, Star Destroyer bridge and hangar, Mos Eisley cantina, Jedi Council, Mustafar, Home One briefing room, Death Star trench, Lars homestead, Hoth, Geonosis, carbon-freezing chamber, Galactic Senate and Mos Espa arena), and 360° HDRI sets (Star Destroyer wreck, Death Star hangar, tractor beam generator, Jabba's throne room, Maz's castle, Mos Eisley canteen, Yavin 4 rebel base).
+  - Background sets: Freighter Lounge, Deep Space, Twin Suns, Holo Grid, plus the downloaded scenes below (Falcon hold, Star Destroyer bridge and hangar, Jedi Council, Mustafar, Home One briefing room, Death Star trench, Geonosis and Galactic Senate), and 360° HDRI sets (Star Destroyer wreck, Death Star hangar, tractor beam generator, Jabba's throne room, Maz's castle, Mos Eisley canteen, Yavin 4 rebel base).
   - Table on/off, particles, glow, render quality.
 - **Pieces**: hologram or painted-miniature style, team tint, flicker/glitch, opacity, symbols, projector bases, idle animation, animation speed.
 - **Roster**: presets, or *Custom* to choose the figure for every piece on each side. Paired pieces can use two different figures (queenside/kingside).
@@ -187,21 +187,16 @@ The downloaded sets (`bash blender/import_scenes.sh [id]` re-imports one with it
 
 - [Star Wars Galaxies - YT1300 (Inside)](https://sketchfab.com/3d-models/star-wars-galaxies-yt1300-inside-400abf08c94e4b4e809fca0aa51a5e00) by Zorg_Sinister, CC Attribution
 - [Star Destroyer Bridge (Star Wars)](https://sketchfab.com/3d-models/star-destroyer-bridge-star-wars-40656d2870fa43cba1b53785363611f7) by KLGaming, CC Attribution
-- [Star Wars The Lars Homestead](https://sketchfab.com/3d-models/star-wars-the-lars-homestead-6143007fb48b431a90823e8ce9606f3d) by tegnemaskin, Free Standard
-- [Mos Eisley Cantina Star Wars](https://sketchfab.com/3d-models/mos-eisley-cantina-star-wars-b7a8cd1783c9403486a216bdd16f3124) by AndreOrla, CC Attribution
 - [Jedi Council (baked)](https://sketchfab.com/3d-models/jedi-council-baked-a0dcc01e19b24903a7a7fb00684eed8f) by Elin, CC Attribution
 - [Star Wars - Mustafar Control Room](https://sketchfab.com/3d-models/star-wars-mustafar-control-room-1e5f5e8a5bc546e1a778fc94fb452bda) by lazae, CC Attribution
 - [Star Wars: Home One Briefing Room](https://sketchfab.com/3d-models/star-wars-home-one-briefing-room-4bf57f80b26843adbdf4bfa9080232e1) by Daniel, CC Attribution
 - [Death Star Trench Run](https://sketchfab.com/3d-models/death-star-trench-run-9f2a107b73e44941b4978444ff65593a) by Daniel, CC Attribution
 - [Geonosis Arena](https://sketchfab.com/3d-models/geonosis-arena-797d475ee192467399c0ee6ee15b41ed) by StrangeUsernames1, CC Attribution
 - [imperial star destroyer hangar (fake 3D test)](https://sketchfab.com/3d-models/imperial-star-destroyer-hangar-fake-3d-test-98a0b8049a224c6a80af804a563dc075) by Elin, CC Attribution
-- [Star Wars: AT-AT Battle](https://sketchfab.com/3d-models/star-wars-at-at-battle-29f9cba568ce4b1b8bd4a56379d200c8) by Therealyton, CC Attribution
 
-Three more come from the [SciFi3D](http://www.theforce.net/scifi3d/) archive of fan-made environments: free for non-commercial use with credit. Those archives hold `.3ds` files, which Blender can't open, so they're converted to OBJ first with `assimp export carbon.3ds converted.obj` (`brew install assimp`, and `sevenzip` for the RAR). Their GIF and TGA textures are converted to PNG with `sips` and the `.mtl` pointed at them:
+One more comes from the [SciFi3D](http://www.theforce.net/scifi3d/) archive of fan-made environments: free for non-commercial use with credit. Those archives hold `.3ds` files, which Blender can't open, so they're converted to OBJ first with `assimp export galacticsenate.3ds converted.obj` (`brew install assimp`, and `sevenzip` for the RAR). Their GIF and TGA textures are converted to PNG with `sips` and the `.mtl` pointed at them:
 
-- Carbon Freezing Chamber by Dr. Jones
 - Galactic Senate by Scott S. Zier
-- Mos Espa Arena by Jason Malloy, Mista, Sebastiaan van Halm and Topa
 
 ### HDRI sets
 

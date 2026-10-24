@@ -16,6 +16,7 @@ const ICON = {
   archive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg>',
   full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>',
 };
 
 const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -76,10 +77,17 @@ export class Hud {
       </div>`);
     r.appendChild(this.side);
 
-    this.cambar = h(`<div class="panel cambar" role="toolbar" aria-label="Camera views"><span class="label">VIEW</span></div>`);
+    this.cambar = h(`
+      <div class="panel cambar">
+        <button class="btn view-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Camera view" title="Camera view (1–6)">
+          <span class="label">VIEW</span><span class="cur"></span>${ICON.chevron}
+        </button>
+        <div class="view-menu panel" role="menu" aria-label="Camera views" hidden></div>
+      </div>`);
+    this.viewToggle = this.cambar.querySelector('.view-toggle');
+    this.viewMenu = this.cambar.querySelector('.view-menu');
     for (const [k, v] of Object.entries(VIEWS)) {
-      const b = h(`<button class="btn" data-view="${k}">${esc(v.name)} <kbd>${v.key}</kbd></button>`);
-      this.cambar.appendChild(b);
+      this.viewMenu.appendChild(h(`<button class="view-opt" role="menuitemradio" aria-checked="false" data-view="${k}"><span>${esc(v.name)}</span><kbd>${v.key}</kbd></button>`));
     }
     r.appendChild(this.cambar);
 
@@ -100,13 +108,28 @@ export class Hud {
       audio.ui();
       this.action(b.dataset.act);
     });
-    this.cambar.addEventListener('click', (e) => {
+    this.viewToggle.addEventListener('click', () => { audio.ui(); this.toggleViewMenu(); });
+    this.viewMenu.addEventListener('click', (e) => {
       const b = e.target.closest('[data-view]');
       if (!b) return;
       audio.ui();
       this.camera.setView(b.dataset.view);
       this.markView(b.dataset.view);
+      this.toggleViewMenu(false);
     });
+    this.cambar.addEventListener('keydown', (e) => {
+      if (this.viewMenu.hidden) {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.toggleViewMenu(true); }
+        return;
+      }
+      const opts = [...this.viewMenu.querySelectorAll('[data-view]')];
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.stopPropagation(); this.toggleViewMenu(false); this.viewToggle.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+      else if (e.key === 'Tab') this.toggleViewMenu(false);
+    });
+    document.addEventListener('pointerdown', (e) => { if (!this.cambar.contains(e.target)) this.toggleViewMenu(false); });
     const g = this.game;
     g.addEventListener('update', () => this.refresh());
     g.addEventListener('thinking', (e) => {
@@ -131,7 +154,16 @@ export class Hud {
   }
 
   markView(name) {
-    for (const b of this.cambar.querySelectorAll('[data-view]')) b.classList.toggle('active', b.dataset.view === name);
+    for (const b of this.viewMenu.querySelectorAll('[data-view]')) b.setAttribute('aria-checked', b.dataset.view === name);
+    this.viewToggle.querySelector('.cur').textContent = VIEWS[name]?.name ?? '';
+  }
+
+  toggleViewMenu(open = this.viewMenu.hidden) {
+    if (open === !this.viewMenu.hidden) return;
+    this.viewMenu.hidden = !open;
+    this.viewToggle.setAttribute('aria-expanded', open);
+    this.cambar.classList.toggle('open', open);
+    if (open) (this.viewMenu.querySelector('[aria-checked="true"]') || this.viewMenu.firstElementChild).focus();
   }
 
   _soundIcon() {

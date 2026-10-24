@@ -455,6 +455,7 @@ function createVoid() {
 function glbSet(id, cfg = {}) {
   return (ctx) => {
     const group = new THREE.Group();
+    let disposed = false;
     const under = cfg.base ? ENVIRONMENTS[cfg.base].create(ctx) : null;
     if (under) {
       group.add(under.group);
@@ -462,6 +463,7 @@ function glbSet(id, cfg = {}) {
       under.group.traverse((o) => { if (hide.has(o.name)) o.visible = false; });
     }
     new GLTFLoader().load(import.meta.env.BASE_URL + `environments/${id}.glb`, (gltf) => {
+      if (disposed) { disposeGroup(gltf.scene); return; }   // the player moved on while it loaded
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         const mats = Array.isArray(o.material) ? o.material : [o.material];
@@ -489,7 +491,11 @@ function glbSet(id, cfg = {}) {
         o.layers.set(1);
       });
       if (under) gltf.scene.position.y = 0.03;   // sit just above the borrowed ground
-      group.add(gltf.scene);
+      // shaders compile and textures upload before the set is shown, so it appears without a stutter
+      Promise.resolve(ctx.warmUp?.(gltf.scene)).then(() => {
+        if (disposed) disposeGroup(gltf.scene);
+        else group.add(gltf.scene);
+      });
     }, undefined, (e) => console.warn('scene set failed to load', id, e));
     if (!under || cfg.lights) {
       group.add(new THREE.HemisphereLight(cfg.sky ?? '#cfe0ff', cfg.ground ?? '#3a3028', cfg.hemi ?? 0.6));
@@ -509,7 +515,7 @@ function glbSet(id, cfg = {}) {
     const dust = cfg.dust ? makeDust(500, 16, cfg.dust, { height: 13, y0: FLOOR, size: 0.035 }) : null;
     if (dust) group.add(dust);
     const fog = cfg.fog === undefined ? under?.fog ?? null : cfg.fog ? new THREE.FogExp2(cfg.fogColor ?? cfg.bg ?? '#06080b', cfg.fog) : null;
-    return base(group, {
+    const env = base(group, {
       background: cfg.bg ? new THREE.Color(cfg.bg) : under?.background ?? new THREE.Color('#06080b'),
       fog,
       exposure: cfg.exposure ?? under?.exposure ?? 1.0,
@@ -517,6 +523,8 @@ function glbSet(id, cfg = {}) {
       maxDistance: cfg.maxDistance ?? 22,
       update(dt, t) { under?.update(dt, t); dust?.userData.drift(dt, t); },
     });
+    env.dispose = () => { disposed = true; disposeGroup(group); };
+    return env;
   };
 }
 
@@ -552,10 +560,13 @@ function hdriSet(id, cfg = {}) {
       sky.material.fog = false;
       sky.renderOrder = -9;
       sky.layers.set(1);
-      group.add(sky);
-      env.environment = tex;
-      ctx.scene.environment = tex;
-      ctx.scene.environmentRotation.y = sky.rotation.y;
+      Promise.resolve(ctx.warmUp?.(sky)).then(() => {
+        if (disposed) { sky.geometry.dispose(); sky.material.dispose(); tex.dispose(); return; }
+        group.add(sky);
+        env.environment = tex;
+        ctx.scene.environment = tex;
+        ctx.scene.environmentRotation.y = sky.rotation.y;
+      });
     }, undefined, (e) => console.warn('HDRI set failed to load', id, e));
     // the table's shadow on the pictured floor
     const catcher = new THREE.Mesh(new THREE.CircleGeometry(24, 48), new THREE.ShadowMaterial({ opacity: cfg.shadow ?? 0.35 }));

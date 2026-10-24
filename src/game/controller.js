@@ -94,6 +94,7 @@ export class GameController extends EventTarget {
     // dramatic materialise, rank by rank from the centre outward
     const views = this.pieces.allViews();
     for (const v of views) v.setDissolve(1);
+    await this.beforeMaterialize?.();   // e.g. compile shaders while every piece is still invisible
     await Promise.all(views.map((v) => {
       const p = squareToWorld(v.square);
       const delay = 0.25 + Math.abs(p.z) * 0.12 + Math.random() * 0.15;

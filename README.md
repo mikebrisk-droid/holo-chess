@@ -88,6 +88,8 @@ npm run models -- han vader
 
 Output goes to `public/models/<id>.glb` plus `<id>.json`, and `index.json` is regenerated. Previews go to `blender/previews/` (a 4-view sheet, and `<id>_hero.png` for characters). See `blender/STYLE.md` for the modelling conventions.
 
+After rebuilding figures or scenes, run `npm run optimize`. It re-encodes their PNG textures as lossless WebP, checking that every pixel stays the same, which makes the figures about a third smaller to download.
+
 New models appear in the game and the Roster picker automatically. A roster slot whose model isn't built yet falls back to another figure designed for the same slot.
 
 ### Importing AI-generated or hand-made figures

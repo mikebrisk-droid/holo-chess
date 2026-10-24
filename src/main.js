@@ -92,11 +92,21 @@ camera.layers.enable(ENV_LAYER);
 function markEnvLayer(root) {
   root.traverse((o) => { if (!o.isLight) o.layers.set(ENV_LAYER); });
 }
+
+// Compile a subtree's shaders (in parallel where the browser supports it) and upload its textures before it's drawn,
+// so a new set or a fresh board appears without a first-frame stutter. `target` is the scene it will be lit in.
+function warmUp(root, target = scene) {
+  root.traverse((o) => {
+    for (const m of [o.material].flat()) if (m) for (const k in m) if (m[k]?.isTexture) renderer.initTexture(m[k]);
+  });
+  return renderer.compileAsync(root, camera, target).catch(() => {});
+}
+
 let env = null;
 function setEnvironment(key) {
   const def = ENVIRONMENTS[key] || ENVIRONMENTS.lounge;
   if (env) { scene.remove(env.group); env.dispose(); }
-  env = def.create({ renderer, scene });
+  env = def.create({ renderer, scene, camera, warmUp });
   scene.add(env.group);
   markEnvLayer(env.group);
   scene.background = env.background;
@@ -265,9 +275,14 @@ async function boot() {
   await pieces.preload(resolveRoster(settings));
   loaderStatus('Engaging projector…', 90);
   renderer.setAnimationLoop(frame);
-  await new Promise((r) => setTimeout(r, 250));
-  document.getElementById('loader').classList.add('done');
-  loaderStatus('Ready', 100);
+  // the first board's shaders compile and its textures upload behind the loader; later games reuse them
+  game.beforeMaterialize = async () => {
+    await warmUp(scene);
+    if (!document.getElementById('loader').classList.contains('done')) {
+      document.getElementById('loader').classList.add('done');
+      loaderStatus('Ready', 100);
+    }
+  };
   const saved = GameController.loadSaved();
   if (saved) {
     await game.resume(saved);
